@@ -1,0 +1,26 @@
+{
+ "key": "fish",
+ "name": "><>",
+ "module": "fish",
+ "ext": ".fish",
+ "file": "hello.fish",
+ "by": "Harpyon",
+ "year": 2009,
+ "line": "A stack language whose program is a grid that the instruction pointer walks in four directions.",
+ "step": "One step is one cell the instruction pointer executes, spaces and each character read in string mode included.",
+ "expect": [
+  "Hello, world!",
+  143
+ ],
+ "second": {
+  "file": "squares.fish",
+  "out": "1 4 9 16 25 ",
+  "steps": 149
+ },
+ "sources": [
+  [
+   "Esolang wiki: ><>",
+   "https://esolangs.org/wiki/Fish"
+  ]
+ ]
+}

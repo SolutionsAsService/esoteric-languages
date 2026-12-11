@@ -1,0 +1,30 @@
+{
+ "key": "beatnik",
+ "name": "Beatnik",
+ "module": "beatnik",
+ "ext": ".beatnik",
+ "file": "hello.beatnik",
+ "by": "Cliff L. Biffle",
+ "year": 2001,
+ "line": "Programs are English-looking text, and each word’s Scrabble score picks the instruction.",
+ "step": "One instruction executed: a word scored as a command, with the extra word that a push or a jump reads, or a word that scores as a no-op.",
+ "expect": [
+  "Hello, world!\n",
+  236
+ ],
+ "second": {
+  "file": "alphabet.beatnik",
+  "out": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+  "steps": 1046
+ },
+ "sources": [
+  [
+   "Esolang wiki: Beatnik",
+   "https://esolangs.org/wiki/Beatnik"
+  ],
+  [
+   "Esolang wiki: Hello world program in esoteric languages (B-C)",
+   "https://esolangs.org/wiki/Hello_world_program_in_esoteric_languages_(B-C)"
+  ]
+ ]
+}

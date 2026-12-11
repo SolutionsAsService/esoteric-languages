@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArnoldC · Esoteric Languages</title>
+<meta name="description" content="ArnoldC replaces the keywords of a plain imperative language with lines spoken by Arnold Schwarzenegger. Its Hello World program, run here, takes 1 step.">
+<link rel="canonical" href="https://esoteric-languages.shadw.app/arnoldc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ArnoldC · Esoteric Languages">
+<meta property="og:description" content="ArnoldC replaces the keywords of a plain imperative language with lines spoken by Arnold Schwarzenegger. Its Hello World program, run here, takes 1 step.">
+<meta property="og:url" content="https://esoteric-languages.shadw.app/arnoldc">
+<meta property="og:image" content="https://esoteric-languages.shadw.app/og.svg">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-arnoldc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#000"/><rect x="2" y="2" width="17" height="17" fill="#FF0000"/><rect x="21" y="2" width="9" height="9" fill="#FFFF00"/><rect x="21" y="13" width="9" height="17" fill="#fff"/><rect x="2" y="21" width="17" height="9" fill="#0000FF"/></svg><span>Esoteric<br>Languages</span></a>
+<nav class="top" aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="more.html">More</a></li><li><a href="about.html">About</a></li></ul></nav>
+</header>
+<nav class="chips" aria-label="Languages"><ul><li><a href="brainfuck.html" style="--f:#FF0000;--i:#000">Brainfuck</a></li><li><a href="ook.html" style="--f:#FFFF00;--i:#000">Ook!</a></li><li><a href="befunge.html" style="--f:#00FF00;--i:#000">Befunge</a></li><li><a href="whitespace.html" style="--f:#FFFFFF;--i:#000">Whitespace</a></li><li><a href="piet.html" style="--f:#000000;--i:#fff">Piet</a></li><li><a href="malbolge.html" style="--f:#C00000;--i:#fff">Malbolge</a></li><li><a href="lolcode.html" style="--f:#FF00FF;--i:#000">LOLCODE</a></li><li><a href="chef.html" style="--f:#00FFFF;--i:#000">Chef</a></li><li><a href="shakespeare.html" style="--f:#C0C000;--i:#000">Shakespeare</a></li><li><a href="unlambda.html" style="--f:#C000C0;--i:#fff">Unlambda</a></li><li><a href="false.html" style="--f:#00C000;--i:#000">FALSE</a></li><li><a href="intercal.html" style="--f:#FFC0C0;--i:#000">INTERCAL</a></li><li><a href="rockstar.html" style="--f:#C0C0FF;--i:#000">Rockstar</a></li><li><a href="holyc.html" style="--f:#00C0C0;--i:#000">HolyC</a></li><li><a href="scratch.html" style="--f:#0000FF;--i:#fff">Scratch</a></li><li><a href="deadfish.html" style="--f:#FF0000;--i:#fff">Deadfish</a></li><li><a href="cow.html" style="--f:#FFFF00;--i:#000">COW</a></li><li><a href="chicken.html" style="--f:#00FF00;--i:#000">Chicken</a></li><li><a href="fractran.html" style="--f:#00FFFF;--i:#000">Fractran</a></li><li><a href="arnoldc.html" style="--f:#0000FF;--i:#fff" aria-current=page>ArnoldC</a></li><li><a href="beatnik.html" style="--f:#FF00FF;--i:#fff">Beatnik</a></li><li><a href="wenyan.html" style="--f:#FFC0C0;--i:#000">Wenyan</a></li><li><a href="fish.html" style="--f:#C0C0FF;--i:#000">&gt;&lt;&gt;</a></li><li><a href="underload.html" style="--f:#FFFFC0;--i:#000">Underload</a></li><li><a href="thue.html" style="--f:#C0FFFF;--i:#000">Thue</a></li><li><a href="subleq.html" style="--f:#FFC0FF;--i:#000">Subleq</a></li><li><a href="whenever.html" style="--f:#C00000;--i:#fff">Whenever</a></li><li><a href="aheui.html" style="--f:#00C000;--i:#000">Aheui</a></li><li><a href="brainflak.html" style="--f:#0000C0;--i:#fff">Brain-Flak</a></li><li><a href="unary.html" style="--f:#FFFFFF;--i:#000">Unary</a></li><li><a href="prelude.html" style="--f:#000000;--i:#fff">Prelude</a></li></ul></nav>
+<main id="main">
+<header class="band" style="--f:#0000FF;--i:#fff"><div class="band-text"><p class="kicker">Esoteric language</p><h1 id="top">ArnoldC</h1><p class="band-line">An imperative language whose keywords are quotations from Arnold Schwarzenegger films.</p><p class="band-by">By Lauri Hartikka, 2013.</p></div><div class="band-glyph" aria-hidden="true"><p class="g g-txt g-extra">IT&#x27;S SHOWTIME
+TALK TO THE HAND &quot;Hello, world!&quot;
+YOU HAVE BEEN TERMINATED</p></div></header>
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>ArnoldC is an imperative language by Lauri Hartikka, first listed on the Esolang wiki in 2013. Under the quotations it is an ordinary small language: integer variables, arithmetic, if and while, and methods. Every keyword is a line from an Arnold Schwarzenegger film, and every program starts with <code>IT'S SHOWTIME</code> and ends with <code>YOU HAVE BEEN TERMINATED</code>.</p>
+<p>Each command goes on its own line. Keywords are upper case and variable names are lower case. The only type is the integer, which the project wiki gives as 16 bits and signed. There is no expression syntax: a calculation is an assignment block that starts from one value and applies one operation at a time, left to right.</p>
+<p>This site runs the commands in the table, which is everything the project wiki describes except reading input. Programs here take no input.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The commands used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Commands"><table>
+<thead><tr><th>Line</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>IT'S SHOWTIME</code> <code>YOU HAVE BEEN TERMINATED</code></td><td>Begin and end the main program</td></tr>
+<tr><td><code>TALK TO THE HAND</code></td><td>Print a string in quotes, or a variable, and a newline</td></tr>
+<tr><td><code>HEY CHRISTMAS TREE x</code> <code>YOU SET US UP 5</code></td><td>Declare a variable with its first value. <code>@I LIED</code> is 0 and <code>@NO PROBLEMO</code> is 1</td></tr>
+<tr><td><code>GET TO THE CHOPPER x</code> <code>HERE IS MY INVITATION a</code> … <code>ENOUGH TALK</code></td><td>Assign: start from a, apply the lines between, store in x</td></tr>
+<tr><td><code>GET UP</code> <code>GET DOWN</code> <code>YOU'RE FIRED</code> <code>HE HAD TO SPLIT</code> <code>I LET HIM GO</code></td><td>Add, subtract, multiply, divide, remainder</td></tr>
+<tr><td><code>LET OFF SOME STEAM BENNET</code> <code>YOU ARE NOT YOU YOU ARE ME</code></td><td>Greater than, equal to (1 or 0)</td></tr>
+<tr><td><code>KNOCK KNOCK</code> <code>CONSIDER THAT A DIVORCE</code></td><td>And, or</td></tr>
+<tr><td><code>BECAUSE I'M GOING TO SAY PLEASE</code> <code>BULLSHIT</code> <code>YOU HAVE NO RESPECT FOR LOGIC</code></td><td>If, else, end if. Anything other than 0 counts as true</td></tr>
+<tr><td><code>STICK AROUND</code> <code>CHILL</code></td><td>While, end while</td></tr>
+<tr><td><code>LISTEN TO ME VERY CAREFULLY</code> … <code>HASTA LA VISTA, BABY</code></td><td>A method, with <code>I NEED YOUR CLOTHES YOUR BOOTS AND YOUR MOTORCYCLE</code> for each argument, <code>GIVE THESE PEOPLE AIR</code> if it returns a value, and <code>I'LL BE BACK</code> to return</td></tr>
+<tr><td><code>DO IT NOW</code> <code>GET YOUR ASS TO MARS</code></td><td>Call a method, or call it and store the result</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">71 characters; it prints <code>Hello, world!<span class="nl">↵</span></code> in 1 step. The wiki spells it with a comma and a lower-case w, so that is what is printed here. There is one statement between the start and end lines, and it is the one step.</p>
+<figure class="prog"><figcaption>hello.arnoldc · 71 characters · <a href="programs/hello.arnoldc" download>download</a></figcaption><pre tabindex="0" aria-label="ArnoldC program"><code>IT&#x27;S SHOWTIME
+TALK TO THE HAND &quot;Hello, world!&quot;
+YOU HAVE BEEN TERMINATED</code></pre></figure>
+<figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/hello.arnoldc
+site/programs/hello.arnoldc: &#x27;Hello, world!\n&#x27; in 1 steps</pre></figure>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">The squares of 1 to 10, a program from the project wiki. It prints <code>1<span class="nl">↵</span>4<span class="nl">↵</span>9<span class="nl">↵</span>16<span class="nl">↵</span>25<span class="nl">↵</span>36<span class="nl">↵</span>49<span class="nl">↵</span>64<span class="nl">↵</span>81<span class="nl">↵</span>100<span class="nl">↵</span></code> in 55 steps.</p>
+<figure class="prog"><figcaption>squares.arnoldc · <a href="programs/squares.arnoldc" download>download</a></figcaption><pre tabindex="0" aria-label="squares.arnoldc"><code>IT&#x27;S SHOWTIME
+HEY CHRISTMAS TREE limit
+YOU SET US UP 10
+HEY CHRISTMAS TREE index
+YOU SET US UP 1
+HEY CHRISTMAS TREE squared
+YOU SET US UP 1
+HEY CHRISTMAS TREE loop
+YOU SET US UP @NO PROBLEMO
+STICK AROUND loop
+GET TO THE CHOPPER squared
+HERE IS MY INVITATION index
+YOU&#x27;RE FIRED index
+ENOUGH TALK
+TALK TO THE HAND squared
+GET TO THE CHOPPER loop
+HERE IS MY INVITATION limit
+LET OFF SOME STEAM BENNET index
+ENOUGH TALK
+GET TO THE CHOPPER index
+HERE IS MY INVITATION index
+GET UP 1
+ENOUGH TALK
+CHILL
+YOU HAVE BEEN TERMINATED</code></pre></figure><figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/squares.arnoldc
+&#x27;1\n4\n9\n16\n25\n36\n49\n64\n81\n100\n&#x27; in 55 steps</pre></figure>
+<p class="prose">There are no loop conditions in ArnoldC, only a variable, so <code>loop</code> holds the answer to “keep going?”. Each pass squares <code>index</code> into <code>squared</code> by starting from <code>index</code> and multiplying by it, prints it, sets <code>loop</code> to 1 if the limit is greater than <code>index</code>, and adds 1 to <code>index</code>. On the tenth pass <code>index</code> is 10, the test gives 0, and the loop ends after printing 100. The steps are 4 declarations, 10 passes of 4 statements each, and 11 tests of <code>loop</code>, the last of which fails: 55.</p>
+<p class="prose">This interpreter does not read input, and it does not run the line the project lists for parse errors. Numbers wrap at 16 bits as the wiki describes; the reference implementation itself was not run to check that.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul class="sources"><li><a href="https://esolangs.org/wiki/ArnoldC">Esolang wiki: ArnoldC</a></li><li><a href="https://github.com/lhartikk/ArnoldC">ArnoldC on GitHub (README)</a></li><li><a href="https://github.com/lhartikk/ArnoldC/wiki/ArnoldC">ArnoldC wiki on GitHub: the language description</a></li></ul>
+</section>
+</div>
+<nav class="pager" aria-label="Previous and next"><a href="fractran.html"><span>Previous</span>Fractran</a><a href="beatnik.html"><span>Next</span>Beatnik</a></nav>
+
+</main>
+<footer class="foot">
+<p>Every program on this site except the two Scratch blocks and the HolyC programs was run by the site’s own build, with the interpreters in <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/eso">_src/eso</a>. The HolyC programs were run in TempleOS, and the build checks them against <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/design/templeos">the record of that run</a>. Facts about each language link to their sources.</p>
+<p>By SolutionsAsService. This site sets no cookies and collects nothing.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+ "key": "wenyan",
+ "name": "Wenyan",
+ "module": "wenyan",
+ "ext": ".wy",
+ "file": "hello.wy",
+ "by": "LingDong-",
+ "year": 2019,
+ "line": "A programming language whose source is written in Classical Chinese.",
+ "step": "One statement executed: a declaration, a print, an arithmetic statement, an assignment, one test of an 若, or one pass round a loop.",
+ "expect": [
+  "Hello World\n",
+  2
+ ],
+ "second": {
+  "file": "fibonacci.wy",
+  "out": "1 代： 1\n2 代： 1\n3 代： 2\n4 代： 3\n5 代： 5\n6 代： 8\n7 代： 13\n8 代： 21\n9 代： 34\n10 代： 55\n",
+  "steps": 132
+ },
+ "sources": [
+  [
+   "Esolang wiki: Wenyan",
+   "https://esolangs.org/wiki/Wenyan"
+  ],
+  [
+   "wenyan-lang on GitHub (README)",
+   "https://github.com/wenyan-lang/wenyan"
+  ],
+  [
+   "wenyan-lang wiki: Syntax Cheatsheet",
+   "https://github.com/wenyan-lang/wenyan/wiki/Syntax-Cheatsheet"
+  ]
+ ]
+}

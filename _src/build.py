@@ -44,7 +44,7 @@ FIELD_CYCLE = [(1, 0), (1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (0, 0), (0, 2), (
                (2, 0), (2, 2), (2, 4), 'W', 'K']
 EXTRA = {}
 for _i, _k in enumerate(EXTRA_ORDER):
-    if not (SRC / 'data' / 'extra' / f'{_k}.json').exists():
+    if not (SRC / 'data' / 'extra' / f'{_k}.json').exists() or not (SRC / 'pages' / f'{_k}.html').exists():
         continue   # a language whose files have not landed yet
     _d = json.loads((SRC / 'data' / 'extra' / f'{_k}.json').read_text(encoding='utf-8'))
     _f = FIELD_CYCLE[_i % len(FIELD_CYCLE)]

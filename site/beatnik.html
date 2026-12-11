@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beatnik · Esoteric Languages</title>
+<meta name="description" content="Beatnik programs read like English text, and each word&#x27;s Scrabble score is an instruction. Its Hello World program, run here, takes 236 steps.">
+<link rel="canonical" href="https://esoteric-languages.shadw.app/beatnik">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Beatnik · Esoteric Languages">
+<meta property="og:description" content="Beatnik programs read like English text, and each word&#x27;s Scrabble score is an instruction. Its Hello World program, run here, takes 236 steps.">
+<meta property="og:url" content="https://esoteric-languages.shadw.app/beatnik">
+<meta property="og:image" content="https://esoteric-languages.shadw.app/og.svg">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-beatnik">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#000"/><rect x="2" y="2" width="17" height="17" fill="#FF0000"/><rect x="21" y="2" width="9" height="9" fill="#FFFF00"/><rect x="21" y="13" width="9" height="17" fill="#fff"/><rect x="2" y="21" width="17" height="9" fill="#0000FF"/></svg><span>Esoteric<br>Languages</span></a>
+<nav class="top" aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="more.html">More</a></li><li><a href="about.html">About</a></li></ul></nav>
+</header>
+<nav class="chips" aria-label="Languages"><ul><li><a href="brainfuck.html" style="--f:#FF0000;--i:#000">Brainfuck</a></li><li><a href="ook.html" style="--f:#FFFF00;--i:#000">Ook!</a></li><li><a href="befunge.html" style="--f:#00FF00;--i:#000">Befunge</a></li><li><a href="whitespace.html" style="--f:#FFFFFF;--i:#000">Whitespace</a></li><li><a href="piet.html" style="--f:#000000;--i:#fff">Piet</a></li><li><a href="malbolge.html" style="--f:#C00000;--i:#fff">Malbolge</a></li><li><a href="lolcode.html" style="--f:#FF00FF;--i:#000">LOLCODE</a></li><li><a href="chef.html" style="--f:#00FFFF;--i:#000">Chef</a></li><li><a href="shakespeare.html" style="--f:#C0C000;--i:#000">Shakespeare</a></li><li><a href="unlambda.html" style="--f:#C000C0;--i:#fff">Unlambda</a></li><li><a href="false.html" style="--f:#00C000;--i:#000">FALSE</a></li><li><a href="intercal.html" style="--f:#FFC0C0;--i:#000">INTERCAL</a></li><li><a href="rockstar.html" style="--f:#C0C0FF;--i:#000">Rockstar</a></li><li><a href="holyc.html" style="--f:#00C0C0;--i:#000">HolyC</a></li><li><a href="scratch.html" style="--f:#0000FF;--i:#fff">Scratch</a></li><li><a href="deadfish.html" style="--f:#FF0000;--i:#fff">Deadfish</a></li><li><a href="cow.html" style="--f:#FFFF00;--i:#000">COW</a></li><li><a href="chicken.html" style="--f:#00FF00;--i:#000">Chicken</a></li><li><a href="fractran.html" style="--f:#00FFFF;--i:#000">Fractran</a></li><li><a href="arnoldc.html" style="--f:#0000FF;--i:#fff">ArnoldC</a></li><li><a href="beatnik.html" style="--f:#FF00FF;--i:#fff" aria-current=page>Beatnik</a></li><li><a href="wenyan.html" style="--f:#FFC0C0;--i:#000">Wenyan</a></li><li><a href="fish.html" style="--f:#C0C0FF;--i:#000">&gt;&lt;&gt;</a></li><li><a href="underload.html" style="--f:#FFFFC0;--i:#000">Underload</a></li><li><a href="thue.html" style="--f:#C0FFFF;--i:#000">Thue</a></li><li><a href="subleq.html" style="--f:#FFC0FF;--i:#000">Subleq</a></li><li><a href="whenever.html" style="--f:#C00000;--i:#fff">Whenever</a></li><li><a href="aheui.html" style="--f:#00C000;--i:#000">Aheui</a></li><li><a href="brainflak.html" style="--f:#0000C0;--i:#fff">Brain-Flak</a></li><li><a href="unary.html" style="--f:#FFFFFF;--i:#000">Unary</a></li><li><a href="prelude.html" style="--f:#000000;--i:#fff">Prelude</a></li></ul></nav>
+<main id="main">
+<header class="band" style="--f:#FF00FF;--i:#fff"><div class="band-text"><p class="kicker">Esoteric language</p><h1 id="top">Beatnik</h1><p class="band-line">Programs are English-looking text, and each word’s Scrabble score picks the instruction.</p><p class="band-by">By Cliff L. Biffle, 2001.</p></div><div class="band-glyph" aria-hidden="true"><p class="g g-txt g-extra">Soars, larkspurs, rains.
+Indistinctness.
+Mario snarl (nurses, natures, rules...) sensuously retries goal.
+Agribusinesses&#x27; costs par lain ropes (mopes) autos&#x27; cores.
+Tuner ambitiousness.
+Flit.
+Dour entombment.
+Legals&#x27; saner kinking lapse.
+Nests glint.
+Dread, tied futures, dourer usual tumor grunts alter atonal
+  garb tries shouldered coins.
+Taste a vast lustiness.
+Stile stuns gad subgroup gram lanes.
+Draftee insurer road: cuckold blunt, strut sunnier.
+Rely enure pantheism: arty gain groups (genies, pan) titters, tattles, nears.
+Bluffer tapes?  Idle diatom stooge!
+Feted antes anklets ague?  Remit goiter gout!
+Doubtless teared toed alohas will dull gangs&#x27; aerials&#x27; tails&#x27; sluices;
+Gusset ends!  </p></div></header>
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Beatnik is a stack language by Cliff L. Biffle, listed on the Esolang wiki under 2001. A program is text that looks like prose, usually sentences that mean nothing. Each word is scored with the letter values from the board game Scrabble, so <code>if</code> is 4 + 1 = 5 and <code>orgasm</code> is 9. The score of the word is the instruction.</p>
+<p>The scores 5 to 17 are the instructions, and any other score does nothing. Spelling does not matter, so names, typos and invented words all work. A long word is how a program gets a large number onto the stack: for example, <code>floccinaucinihilipilification</code> scores 48.</p>
+<p>Values on the stack are small whole numbers, and a character is printed from its code. The Esolang wiki notes that the author said the published specification and example contain an error without saying where. This page takes the specification as published, and checks the interpreter against the wiki’s example programs.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The scores used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Scores"><table>
+<thead><tr><th>Score</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>Push the score of the next word</td></tr>
+<tr><td>6</td><td>Pop and discard</td></tr>
+<tr><td>7</td><td>Pop two, push their sum</td></tr>
+<tr><td>9</td><td>Pop a number and print it as a character</td></tr>
+<tr><td>10</td><td>Pop two, push the second one popped minus the first</td></tr>
+<tr><td>11</td><td>Swap the top two</td></tr>
+<tr><td>12</td><td>Duplicate the top</td></tr>
+<tr><td>13, 14</td><td>Pop; skip forward by the next word’s score if it is zero (13) or not zero (14)</td></tr>
+<tr><td>15, 16</td><td>Pop; skip back by the next word’s score if it is zero (15) or not zero (16)</td></tr>
+<tr><td>17</td><td>Stop</td></tr>
+<tr><td>8</td><td>Read a character: not run here, as programs take no input</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">2548 characters; it prints <code>Hello, world!<span class="nl">↵</span></code> in 236 steps. The program is the one on the Esolang wiki’s list of Hello World programs, unchanged. It spells the greeting with a lower-case w, and ends with a newline. It has no jumps: 118 words push a number, 104 add two numbers together to make a character’s code, and 14 print one, which is the 236 steps (the 14 printed characters include the newline).</p>
+<figure class="prog"><figcaption>hello.beatnik · 2548 characters · <a href="programs/hello.beatnik" download>download</a></figcaption><pre tabindex="0" aria-label="Beatnik program"><code>Soars, larkspurs, rains.
+Indistinctness.
+Mario snarl (nurses, natures, rules...) sensuously retries goal.
+Agribusinesses&#x27; costs par lain ropes (mopes) autos&#x27; cores.
+Tuner ambitiousness.
+Flit.
+Dour entombment.
+Legals&#x27; saner kinking lapse.
+Nests glint.
+Dread, tied futures, dourer usual tumor grunts alter atonal
+  garb tries shouldered coins.
+Taste a vast lustiness.
+Stile stuns gad subgroup gram lanes.
+Draftee insurer road: cuckold blunt, strut sunnier.
+Rely enure pantheism: arty gain groups (genies, pan) titters, tattles, nears.
+Bluffer tapes?  Idle diatom stooge!
+Feted antes anklets ague?  Remit goiter gout!
+Doubtless teared toed alohas will dull gangs&#x27; aerials&#x27; tails&#x27; sluices;
+Gusset ends!  Gawkier halo!
+
+Enter abstruse rested loser beer guy louts.
+Curtain roams lasso weir lupus stunt.
+Truant bears animate talon.  Entire torte originally timer.
+Redo stilt gobs.
+
+Utter centaurs;
+Urgent stars;
+Usurers (dilute);
+Noses;
+Bones;
+Brig sonar graders;
+Utensil silts;
+Lazies.
+Fret arson veterinary rows.
+
+Atlas grunted: &quot;Pates, slues, sulfuric manor liaising tines,
+  trailers, rep... unfair!  Instant snots!&quot;
+
+Sled rested until eatery fail.
+Ergs fortitude
+  Indent spotter
+Euros enter egg.
+Curious tenures.
+Torus cutlasses.
+Sarong torso earns cruel lags it reeled.
+
+Engineer: &quot;Erase handbag -- unite ratification!&quot;
+
+oaring oaten donkeys unsold, surer rapid saltest tags
+BUTTERED TIBIA LUGS REWIRING TOILETS
+anion festers raring edit epilogues.
+DIRGE ROTOR.
+linnet oaring.
+GORE BOOTIES.
+Ironed goon lists tallest sublets --
+Riots,
+Raucous onset.
+
+Ignobly, runners&#x27; diet anguishes sunrise loner.
+Erode mob, slier switcher!
+Loaners stilt drudge pearl atoll, risking hats&#x27; ends.
+
+Rebind sitters.
+
+Toga epistles -- crud lard.  (Pager purse dons souls.)
+
+glob title a curio hired rites shed suds lade grease strut arctic revs toad
+unless idlers rind stilt region land GERMICIDES SULTANA GUTS gill siting leans
+nice spurs
+tests gloves
+roused asp
+
+Holes!  Moles!  (Sores!)
+Hygienists!  Scars!  (Asses!)
+Smells spell rares.
+
+Cubs instant sing in parse goodies.
+Rosin.  Unhelpful sisal acres.  Slope told.
+MALENESS PASTA LAB.  &quot;Infirmary vine,&quot; rang illiterates (beans).
+Rosin sours, insults truss abalones, nailed rules, helical atlases.
+Dear remodeling stings mar rents.
+Sunless shiner orb (silly idol.)
+Clarity disses senna.
+Vagabonds sauted; sloes performed gelds.
+Alter post radial lip sectioning gums.
+Saint Towellings.
+Larger aeons telephone stolid char, pal!
+Boats Dean forsook, rosters, tunas, terrariums -- united, traced.
+Nude pagoda careens.</code></pre></figure>
+<figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/hello.beatnik
+site/programs/hello.beatnik: &#x27;Hello, world!\n&#x27; in 236 steps</pre></figure>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A loop, the wiki’s alphabet program. It prints the printable ASCII characters in order, <code> !&quot;#$%&amp;&#x27;()*+,-./0123456789:;&lt;=&gt;?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~</code>, in 1,046 steps.</p>
+<figure class="prog"><figcaption>alphabet.beatnik · <a href="programs/alphabet.beatnik" download>download</a></figcaption><pre tabindex="0" aria-label="alphabet.beatnik"><code>Ho humbuzz, Dionysus. I orgasm if I feel altruistic &amp; alone...
+Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch?! Ha!
+Monarchies spoil; language intermediates everyone!</code></pre></figure><figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/alphabet.beatnik
+&#x27; !&quot;#$%&amp;\&#x27;()*+,-./0123456789:;&lt;=&gt;?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~&#x27; in 1046 steps</pre></figure>
+<p class="prose">The first words push 32, the code of a space, and make a copy. The copy is printed, then 1 is added to what is left, and a copy of the new number is made for the next pass. The long word <code>Llanfairpwll…</code> scores 110 and <code>Monarchies</code> scores 17, and their sum is 127. Subtracting that from the counter leaves zero only once the counter reaches 127, so until then the jump back 14 words is taken and the loop goes round again. It stops at 126, the tilde, because the character 127 is never printed. The loop is what takes the count to 1046 steps.</p>
+<p class="prose">How a jump counts words is not spelled out in what this page cites. Here a jump counts from the parameter word: forward lands that many words after it, and back lands that many words before it. That is the reading under which the alphabet program prints what the wiki says it does. A jump that would leave the program is an error, so the wiki’s one-line infinite loop, which jumps before the start, does not run. Input, and anything that needs it such as the truth machine, is not covered.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul class="sources"><li><a href="https://esolangs.org/wiki/Beatnik">Esolang wiki: Beatnik</a></li><li><a href="https://esolangs.org/wiki/Hello_world_program_in_esoteric_languages_(B-C)">Esolang wiki: Hello world program in esoteric languages (B-C)</a></li></ul>
+</section>
+</div>
+<nav class="pager" aria-label="Previous and next"><a href="arnoldc.html"><span>Previous</span>ArnoldC</a><a href="wenyan.html"><span>Next</span>Wenyan</a></nav>
+
+</main>
+<footer class="foot">
+<p>Every program on this site except the two Scratch blocks and the HolyC programs was run by the site’s own build, with the interpreters in <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/eso">_src/eso</a>. The HolyC programs were run in TempleOS, and the build checks them against <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/design/templeos">the record of that run</a>. Facts about each language link to their sources.</p>
+<p>By SolutionsAsService. This site sets no cookies and collects nothing.</p>
+</footer>
+</body>
+</html>

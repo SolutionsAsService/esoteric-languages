@@ -1,0 +1,54 @@
+{"title": "Beatnik",
+ "description": "Beatnik programs read like English text, and each word's Scrabble score is an instruction. Its Hello World program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Beatnik is a stack language by Cliff L. Biffle, listed on the Esolang wiki under 2001. A program is text that looks like prose, usually sentences that mean nothing. Each word is scored with the letter values from the board game Scrabble, so <code>if</code> is 4 + 1 = 5 and <code>orgasm</code> is 9. The score of the word is the instruction.</p>
+<p>The scores 5 to 17 are the instructions, and any other score does nothing. Spelling does not matter, so names, typos and invented words all work. A long word is how a program gets a large number onto the stack: for example, <code>floccinaucinihilipilification</code> scores 48.</p>
+<p>Values on the stack are small whole numbers, and a character is printed from its code. The Esolang wiki notes that the author said the published specification and example contain an error without saying where. This page takes the specification as published, and checks the interpreter against the wiki’s example programs.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The scores used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Scores"><table>
+<thead><tr><th>Score</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>Push the score of the next word</td></tr>
+<tr><td>6</td><td>Pop and discard</td></tr>
+<tr><td>7</td><td>Pop two, push their sum</td></tr>
+<tr><td>9</td><td>Pop a number and print it as a character</td></tr>
+<tr><td>10</td><td>Pop two, push the second one popped minus the first</td></tr>
+<tr><td>11</td><td>Swap the top two</td></tr>
+<tr><td>12</td><td>Duplicate the top</td></tr>
+<tr><td>13, 14</td><td>Pop; skip forward by the next word’s score if it is zero (13) or not zero (14)</td></tr>
+<tr><td>15, 16</td><td>Pop; skip back by the next word’s score if it is zero (15) or not zero (16)</td></tr>
+<tr><td>17</td><td>Stop</td></tr>
+<tr><td>8</td><td>Read a character: not run here, as programs take no input</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}; it prints {{output}} in {{steps}} steps. The program is the one on the Esolang wiki’s list of Hello World programs, unchanged. It spells the greeting with a lower-case w, and ends with a newline. It has no jumps: 118 words push a number, 104 add two numbers together to make a character’s code, and 14 print one, which is the 236 steps (the 14 printed characters include the newline).</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A loop, the wiki’s alphabet program. It prints the printable ASCII characters in order, {{output2}}, in {{steps2}} steps.</p>
+{{trace}}
+<p class="prose">The first words push 32, the code of a space, and make a copy. The copy is printed, then 1 is added to what is left, and a copy of the new number is made for the next pass. The long word <code>Llanfairpwll…</code> scores 110 and <code>Monarchies</code> scores 17, and their sum is 127. Subtracting that from the counter leaves zero only once the counter reaches 127, so until then the jump back 14 words is taken and the loop goes round again. It stops at 126, the tilde, because the character 127 is never printed. The loop is what takes the count to 1046 steps.</p>
+<p class="prose">How a jump counts words is not spelled out in what this page cites. Here a jump counts from the parameter word: forward lands that many words after it, and back lands that many words before it. That is the reading under which the alphabet program prints what the wiki says it does. A jump that would leave the program is an error, so the wiki’s one-line infinite loop, which jumps before the start, does not run. Input, and anything that needs it such as the truth machine, is not covered.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}

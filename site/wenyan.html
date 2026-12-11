@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wenyan · Esoteric Languages</title>
+<meta name="description" content="Wenyan (文言) is a programming language written in Classical Chinese. Its Hello World program, run here, takes 2 steps.">
+<link rel="canonical" href="https://esoteric-languages.shadw.app/wenyan">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wenyan · Esoteric Languages">
+<meta property="og:description" content="Wenyan (文言) is a programming language written in Classical Chinese. Its Hello World program, run here, takes 2 steps.">
+<meta property="og:url" content="https://esoteric-languages.shadw.app/wenyan">
+<meta property="og:image" content="https://esoteric-languages.shadw.app/og.svg">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-wenyan">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#000"/><rect x="2" y="2" width="17" height="17" fill="#FF0000"/><rect x="21" y="2" width="9" height="9" fill="#FFFF00"/><rect x="21" y="13" width="9" height="17" fill="#fff"/><rect x="2" y="21" width="17" height="9" fill="#0000FF"/></svg><span>Esoteric<br>Languages</span></a>
+<nav class="top" aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="more.html">More</a></li><li><a href="about.html">About</a></li></ul></nav>
+</header>
+<nav class="chips" aria-label="Languages"><ul><li><a href="brainfuck.html" style="--f:#FF0000;--i:#000">Brainfuck</a></li><li><a href="ook.html" style="--f:#FFFF00;--i:#000">Ook!</a></li><li><a href="befunge.html" style="--f:#00FF00;--i:#000">Befunge</a></li><li><a href="whitespace.html" style="--f:#FFFFFF;--i:#000">Whitespace</a></li><li><a href="piet.html" style="--f:#000000;--i:#fff">Piet</a></li><li><a href="malbolge.html" style="--f:#C00000;--i:#fff">Malbolge</a></li><li><a href="lolcode.html" style="--f:#FF00FF;--i:#000">LOLCODE</a></li><li><a href="chef.html" style="--f:#00FFFF;--i:#000">Chef</a></li><li><a href="shakespeare.html" style="--f:#C0C000;--i:#000">Shakespeare</a></li><li><a href="unlambda.html" style="--f:#C000C0;--i:#fff">Unlambda</a></li><li><a href="false.html" style="--f:#00C000;--i:#000">FALSE</a></li><li><a href="intercal.html" style="--f:#FFC0C0;--i:#000">INTERCAL</a></li><li><a href="rockstar.html" style="--f:#C0C0FF;--i:#000">Rockstar</a></li><li><a href="holyc.html" style="--f:#00C0C0;--i:#000">HolyC</a></li><li><a href="scratch.html" style="--f:#0000FF;--i:#fff">Scratch</a></li><li><a href="deadfish.html" style="--f:#FF0000;--i:#fff">Deadfish</a></li><li><a href="cow.html" style="--f:#FFFF00;--i:#000">COW</a></li><li><a href="chicken.html" style="--f:#00FF00;--i:#000">Chicken</a></li><li><a href="fractran.html" style="--f:#00FFFF;--i:#000">Fractran</a></li><li><a href="arnoldc.html" style="--f:#0000FF;--i:#fff">ArnoldC</a></li><li><a href="beatnik.html" style="--f:#FF00FF;--i:#fff">Beatnik</a></li><li><a href="wenyan.html" style="--f:#FFC0C0;--i:#000" aria-current=page>Wenyan</a></li><li><a href="fish.html" style="--f:#C0C0FF;--i:#000">&gt;&lt;&gt;</a></li><li><a href="underload.html" style="--f:#FFFFC0;--i:#000">Underload</a></li><li><a href="thue.html" style="--f:#C0FFFF;--i:#000">Thue</a></li><li><a href="subleq.html" style="--f:#FFC0FF;--i:#000">Subleq</a></li><li><a href="whenever.html" style="--f:#C00000;--i:#fff">Whenever</a></li><li><a href="aheui.html" style="--f:#00C000;--i:#000">Aheui</a></li><li><a href="brainflak.html" style="--f:#0000C0;--i:#fff">Brain-Flak</a></li><li><a href="unary.html" style="--f:#FFFFFF;--i:#000">Unary</a></li><li><a href="prelude.html" style="--f:#000000;--i:#fff">Prelude</a></li></ul></nav>
+<main id="main">
+<header class="band" style="--f:#FFC0C0;--i:#000"><div class="band-text"><p class="kicker">Esoteric language</p><h1 id="top">Wenyan</h1><p class="band-line">A programming language whose source is written in Classical Chinese.</p><p class="band-by">By LingDong-, 2019.</p></div><div class="band-glyph" aria-hidden="true"><p class="g g-txt g-extra">吾有一言。曰「「Hello World」」。書之。</p></div></header>
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Wenyan, written 文言, is a language made by LingDong- in 2019 whose source code is Classical Chinese. Its compiler turns programs into JavaScript, Python or Ruby, and the Esolang wiki lists it as Turing complete. Punctuation and line breaks are optional, as they are in Classical Chinese, so a program can be written as one unbroken line.</p>
+<p>A statement reads like a sentence. <code>吾有一數</code> means “I have a number”, <code>曰三</code> “called three”, and <code>名之曰「甲」</code> “name it 甲”. Names go inside 「」, and a string inside double brackets, 「「like this」」. Numbers are written in Chinese numerals.</p>
+<p>This site runs a subset of the language, the part in the table. Functions, arrays, objects, imports and error handling are not run here, so a program that uses them is refused.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The subset used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Subset"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>吾有一數。曰三。名之曰「甲」。</code></td><td>Declare a number, 3, named 甲. <code>吾有一言</code> is a string and <code>吾有一爻</code> a boolean, <code>陽</code> or <code>陰</code></td></tr>
+<tr><td><code>有數五十。名之曰「大衍」。</code></td><td>The short form of a number declaration</td></tr>
+<tr><td><code>零 一 … 九 十 百 千 萬 負</code></td><td>Numerals: 九九 is 99, 一千二百零三 is 1203, 負 means minus</td></tr>
+<tr><td><code>夫「甲」。書之。</code></td><td>Put a value on the list of pending values, then print them all, separated by spaces, and a newline</td></tr>
+<tr><td><code>加 減 乘 除</code> … <code>以</code> …</td><td>Add, subtract, multiply, divide: <code>減「甲」以一</code> is 甲 − 1. <code>所餘幾何</code> after a division asks for the remainder</td></tr>
+<tr><td><code>名之曰「乙」。</code></td><td>Name the latest pending value</td></tr>
+<tr><td><code>昔之「甲」者。今其是矣。</code></td><td>Assign to 甲 the latest pending value (<code>其</code>); <code>今「乙」是矣</code> assigns a name or a number</td></tr>
+<tr><td><code>恆為是。…云云。</code></td><td>Loop forever; <code>為是「甲」遍</code> loops that many times. <code>乃止</code> leaves the loop</td></tr>
+<tr><td><code>若「甲」大於三者。…若非。…也。</code></td><td>If, else. The tests are 等於, 大於, 小於 and their negations 不…, or just a value</td></tr>
+<tr><td><code>批曰。「「…」」。</code></td><td>A comment</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">25 characters; it prints <code>Hello World<span class="nl">↵</span></code> in 2 steps: declare a string, then print it. This is the Hello World on the Esolang wiki, which spells it without a comma.</p>
+<figure class="prog"><figcaption>hello.wy · 25 characters · <a href="programs/hello.wy" download>download</a></figcaption><pre tabindex="0" aria-label="Wenyan program"><code>吾有一言。曰「「Hello World」」。書之。</code></pre></figure>
+<figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/hello.wy
+site/programs/hello.wy: &#x27;Hello World\n&#x27; in 2 steps</pre></figure>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">The Fibonacci numbers from 1 to 10, a program from the Esolang wiki. It prints <code>1 代： 1<span class="nl">↵</span>2 代： 1<span class="nl">↵</span>3 代： 2<span class="nl">↵</span>4 代： 3<span class="nl">↵</span>5 代： 5<span class="nl">↵</span>6 代： 8<span class="nl">↵</span>7 代： 13<span class="nl">↵</span>8 代： 21<span class="nl">↵</span>9 代： 34<span class="nl">↵</span>10 代： 55<span class="nl">↵</span></code> in 132 steps.</p>
+<figure class="prog"><figcaption>fibonacci.wy · <a href="programs/fibonacci.wy" download>download</a></figcaption><pre tabindex="0" aria-label="fibonacci.wy"><code>有數一。名之曰「代」。
+有數零。名之曰「母」。
+有數一。名之曰「子」。
+有數零。名之曰「实」。
+恆為是。若「代」大於十者乃止也。
+    加「母」以「子」。昔之「实」者。今其是矣。
+    夫「代」，夫「「代：」」，夫「实」，書之。
+    昔之「子」者。今「母」是矣。
+    昔之「母」者。今「实」是矣。
+    加「代」以一。昔之「代」者。今其是矣。
+云云。</code></pre></figure><figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/fibonacci.wy
+&#x27;1 代： 1\n2 代： 1\n3 代： 2\n4 代： 3\n5 代： 5\n6 代： 8\n7 代： 13\n8 代： 21\n9 代： 34\n10 代： 55\n&#x27; in 132 steps</pre></figure>
+<p class="prose">The loop runs while the counter 代 is not greater than 10. Each pass adds 母 and 子 into 实, prints three things at once (the counter, the text 代：, and 实, which the language joins with spaces), moves 子 and 母 along by one place, and adds 1 to the counter. The printed numbers are the same ones the official compiler prints for this program when its option to write numbers as Chinese numerals is turned off. This page prints Arabic digits, and does not write numbers as Chinese numerals.</p>
+<p class="prose">Numbers are exact up to 2<sup>53</sup>, as in JavaScript, and a result beyond that is an error here. The interpreter runs the part of the language in the table, and anything else is an error rather than being skipped.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul class="sources"><li><a href="https://esolangs.org/wiki/Wenyan">Esolang wiki: Wenyan</a></li><li><a href="https://github.com/wenyan-lang/wenyan">wenyan-lang on GitHub (README)</a></li><li><a href="https://github.com/wenyan-lang/wenyan/wiki/Syntax-Cheatsheet">wenyan-lang wiki: Syntax Cheatsheet</a></li></ul>
+</section>
+</div>
+<nav class="pager" aria-label="Previous and next"><a href="beatnik.html"><span>Previous</span>Beatnik</a><a href="fish.html"><span>Next</span>&gt;&lt;&gt;</a></nav>
+
+</main>
+<footer class="foot">
+<p>Every program on this site except the two Scratch blocks and the HolyC programs was run by the site’s own build, with the interpreters in <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/eso">_src/eso</a>. The HolyC programs were run in TempleOS, and the build checks them against <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/design/templeos">the record of that run</a>. Facts about each language link to their sources.</p>
+<p>By SolutionsAsService. This site sets no cookies and collects nothing.</p>
+</footer>
+</body>
+</html>
