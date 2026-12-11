@@ -1,0 +1,46 @@
+{"title": "Subleq",
+ "description": "Subleq is a language with one instruction: subtract and branch if the result is not above zero. Its Hello World program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Subleq has a single instruction, written as three numbers A B C. It subtracts the value at address A from the value at address B, stores the result at B, and jumps to C if that result is zero or less. Otherwise it goes on to the next three numbers. Because there is only one instruction there is no opcode to write.</p>
+<p>A program is just a list of integers, and code and data share the same memory. The Esolang wiki does not name an author or year for Subleq. It says that if cells have no size limit the language is Turing complete.</p>
+<p>The wiki gives a convention for output: subtracting from address -1 prints a character, and jumping to a negative address halts. This site follows it.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The machine used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Machine"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>A B C</code></td><td><code>mem[B] -= mem[A]</code>; if the result is 0 or less, go to <code>C</code>, else go on three words</td></tr>
+<tr><td><code>A -1 C</code></td><td>Print the character with code <code>mem[A]</code>, then go on to the next instruction</td></tr>
+<tr><td>negative <code>C</code></td><td>Jumping to a negative address halts</td></tr>
+<tr><td>Words</td><td>Unbounded integers; memory is the listed numbers</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}; it prints {{output}} in {{steps}} steps: the wiki’s own program, which loops over a string held in memory after the instructions. The loop rewrites its own address cells to walk along the text.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A countdown that prints the digits from 9 to 0. It prints {{output2}} in {{steps2}} steps.</p>
+{{trace}}
+<p class="prose">Four instructions and four data cells. The character cell starts at 57, the code of the digit 9. Each pass prints it, takes 1 off it, takes 1 off a counter that starts at 10, and jumps back to the start. When the counter reaches 0 the third instruction jumps to the halt, which subtracts a cell from itself and jumps to -1. A step here is one instruction, so a pass costs four. Not covered: input, and reads or writes outside memory, which raise an error. The wiki lists the program with a lower-case <code>world</code>, but its data holds a capital W, and the run prints what the data says.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}

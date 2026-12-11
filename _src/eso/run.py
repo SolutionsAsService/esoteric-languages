@@ -34,6 +34,16 @@ RUNNERS = {
 }
 
 
+# The later languages register themselves from _src/data/extra/*.json: a file extension and the module that runs it.
+import importlib  # noqa: E402
+import json  # noqa: E402
+
+for _f in sorted((pathlib.Path(__file__).parent.parent / 'data' / 'extra').glob('*.json')):
+    _d = json.loads(_f.read_text(encoding='utf-8'))
+    _m = importlib.import_module(_d['module'])
+    RUNNERS[_d['ext']] = (lambda m: lambda p: m.run(p.read_bytes().decode('utf-8')))(_m)
+
+
 def run_file(path):
     path = pathlib.Path(path)
     return RUNNERS[path.suffix](path)

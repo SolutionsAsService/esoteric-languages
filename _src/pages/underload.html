@@ -1,0 +1,48 @@
+{"title": "Underload",
+ "description": "Underload is a stack language whose values are strings of code, with eight commands. Its Hello World program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Underload is a stack language by ais523, listed on the Esolang wiki as dating from 2006. Its stack holds pieces of text, and a piece of text is also a piece of program. Parentheses push text, <code>*</code> joins two pieces, <code>a</code> wraps one in parentheses, and <code>^</code> runs the top piece as the next part of the program. That last one is the only flow control.</p>
+<p>The wiki says it is Turing complete. Numbers are programs too: <code>::**</code> turns an item into three copies of itself, so it stands for 3.</p>
+<p>This site runs all eight commands. Programs take no input.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The commands</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Commands"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>(…)</code></td><td>Push the text between the matching parentheses</td></tr>
+<tr><td><code>:</code> <code>!</code> <code>~</code></td><td>Duplicate the top, drop it, swap the top two</td></tr>
+<tr><td><code>*</code></td><td>Join the top item onto the end of the one under it</td></tr>
+<tr><td><code>a</code></td><td>Wrap the top item in parentheses</td></tr>
+<tr><td><code>^</code></td><td>Pop the top item and run it as the next part of the program</td></tr>
+<tr><td><code>S</code></td><td>Print the top item and remove it</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}; it prints {{output}} in {{steps}} steps: push the text, then print it. The wiki gives this program but does not print its output, which is the pushed text.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A quine: a program that prints its own source. It prints {{output2}} in {{steps2}} steps.</p>
+{{trace}}
+<p class="prose">The first group holds the program's own recipe: <code>a(:^)*S</code>. The trailing <code>:^</code> copies that group and runs one copy. The copy is wrapped in parentheses by <code>a</code>, then <code>(:^)</code> is joined on and the result is printed. What is printed is the group's wrapped text followed by <code>:^</code>, which is exactly the source. Not covered: the reserved characters <code>[ ] &lt; &gt;</code> and the quote <code>"</code> raise an error here, and so does an unbalanced parenthesis.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}

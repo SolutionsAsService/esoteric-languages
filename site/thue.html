@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thue · Esoteric Languages</title>
+<meta name="description" content="Thue is a language of string-rewriting rules, made by John Colagioia. Its Hello World program, run here, takes 1 steps.">
+<link rel="canonical" href="https://esoteric-languages.shadw.app/thue">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thue · Esoteric Languages">
+<meta property="og:description" content="Thue is a language of string-rewriting rules, made by John Colagioia. Its Hello World program, run here, takes 1 steps.">
+<meta property="og:url" content="https://esoteric-languages.shadw.app/thue">
+<meta property="og:image" content="https://esoteric-languages.shadw.app/og.svg">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-thue">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#000"/><rect x="2" y="2" width="17" height="17" fill="#FF0000"/><rect x="21" y="2" width="9" height="9" fill="#FFFF00"/><rect x="21" y="13" width="9" height="17" fill="#fff"/><rect x="2" y="21" width="17" height="9" fill="#0000FF"/></svg><span>Esoteric<br>Languages</span></a>
+<nav class="top" aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="more.html">More</a></li><li><a href="about.html">About</a></li></ul></nav>
+</header>
+<nav class="chips" aria-label="Languages"><ul><li><a href="brainfuck.html" style="--f:#FF0000;--i:#000">Brainfuck</a></li><li><a href="ook.html" style="--f:#FFFF00;--i:#000">Ook!</a></li><li><a href="befunge.html" style="--f:#00FF00;--i:#000">Befunge</a></li><li><a href="whitespace.html" style="--f:#FFFFFF;--i:#000">Whitespace</a></li><li><a href="piet.html" style="--f:#000000;--i:#fff">Piet</a></li><li><a href="malbolge.html" style="--f:#C00000;--i:#fff">Malbolge</a></li><li><a href="lolcode.html" style="--f:#FF00FF;--i:#000">LOLCODE</a></li><li><a href="chef.html" style="--f:#00FFFF;--i:#000">Chef</a></li><li><a href="shakespeare.html" style="--f:#C0C000;--i:#000">Shakespeare</a></li><li><a href="unlambda.html" style="--f:#C000C0;--i:#fff">Unlambda</a></li><li><a href="false.html" style="--f:#00C000;--i:#000">FALSE</a></li><li><a href="intercal.html" style="--f:#FFC0C0;--i:#000">INTERCAL</a></li><li><a href="rockstar.html" style="--f:#C0C0FF;--i:#000">Rockstar</a></li><li><a href="holyc.html" style="--f:#00C0C0;--i:#000">HolyC</a></li><li><a href="scratch.html" style="--f:#0000FF;--i:#fff">Scratch</a></li><li><a href="underload.html" style="--f:#FFFFC0;--i:#000">Underload</a></li><li><a href="thue.html" style="--f:#C0FFFF;--i:#000" aria-current=page>Thue</a></li><li><a href="subleq.html" style="--f:#FFC0FF;--i:#000">Subleq</a></li><li><a href="whenever.html" style="--f:#C00000;--i:#fff">Whenever</a></li></ul></nav>
+<main id="main">
+<header class="band" style="--f:#C0FFFF;--i:#000"><div class="band-text"><p class="kicker">Esoteric language</p><h1 id="top">Thue</h1><p class="band-line">A language of string-rewriting rules: the program is a rule list and a starting string.</p><p class="band-by">By John Colagioia, 2000.</p></div><div class="band-glyph" aria-hidden="true"><p class="g g-txt g-extra">a::=~Hello World!
+::=
+a</p></div></header>
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Thue was made by John Colagioia in 2000, and is based on semi-Thue grammars: rules that rewrite one string into another, one way only. A program is a list of rules written <code>left::=right</code>, then a line holding only <code>::=</code>, then the starting string.</p>
+<p>Each step takes a rule whose left side occurs in the string and replaces that part. When no rule fits, the program stops. A rule whose right side begins with <code>~</code> removes the match and prints the rest. The wiki says the choice of rule and place is arbitrary, so real runs can differ.</p>
+<p>This site fixes the choice so every run is the same: the first rule in the file that fits, at its leftmost occurrence. Printed text has no newline added, and an empty <code>~</code> prints a newline.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The rules used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Rules"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>a::=b</code></td><td>Replace an <code>a</code> in the state with <code>b</code></td></tr>
+<tr><td><code>a::=</code></td><td>Delete an <code>a</code> (empty right side)</td></tr>
+<tr><td><code>a::=~text</code></td><td>Delete an <code>a</code> and print <code>text</code></td></tr>
+<tr><td><code>::=</code></td><td>The line that ends the rules; the starting string follows</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">23 characters; it prints <code>Hello World!</code> in 1 steps: one rule fires once, deleting the <code>a</code> in the starting string and printing the text.</p>
+<figure class="prog"><figcaption>hello.thue · 23 characters · <a href="programs/hello.thue" download>download</a></figcaption><pre tabindex="0" aria-label="Thue program"><code>a::=~Hello World!
+::=
+a</code></pre></figure>
+<figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/hello.thue
+site/programs/hello.thue: &#x27;Hello World!&#x27; in 1 steps</pre></figure>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">Five <code>a</code> characters, three rules in an order that matters. It prints <code>pair pair single </code> in 5 steps.</p>
+<figure class="prog"><figcaption>pairs.thue · <a href="programs/pairs.thue" download>download</a></figcaption><pre tabindex="0" aria-label="pairs.thue"><code>aa::=b
+b::=~pair 
+a::=~single 
+::=
+aaaaa</code></pre></figure><figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/pairs.thue
+&#x27;pair pair single &#x27; in 5 steps</pre></figure>
+<p class="prose">The first rule <code>aa::=b</code> turns pairs of <code>a</code> into <code>b</code>, first at the left, which takes two steps and leaves <code>bba</code>. No pair is left, so the next rule that fits is <code>b::=~pair </code>, twice, and last <code>a::=~single </code>. Because this site takes the first fitting rule, the answer is fixed. Not covered: the <code>:::</code> input rule, and a rule with an empty left side and a non-empty right side, both raise an error.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul class="sources"><li><a href="https://esolangs.org/wiki/Thue">Esolang wiki: Thue</a></li></ul>
+</section>
+</div>
+<nav class="pager" aria-label="Previous and next"><a href="underload.html"><span>Previous</span>Underload</a><a href="subleq.html"><span>Next</span>Subleq</a></nav>
+
+</main>
+<footer class="foot">
+<p>Every program on this site except the two Scratch blocks and the HolyC programs was run by the site’s own build, with the interpreters in <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/eso">_src/eso</a>. The HolyC programs were run in TempleOS, and the build checks them against <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/design/templeos">the record of that run</a>. Facts about each language link to their sources.</p>
+<p>By SolutionsAsService. This site sets no cookies and collects nothing.</p>
+</footer>
+</body>
+</html>

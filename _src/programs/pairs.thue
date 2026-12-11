@@ -1,0 +1,5 @@
+aa::=b
+b::=~pair 
+a::=~single 
+::=
+aaaaa

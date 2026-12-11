@@ -1,0 +1,48 @@
+{"title": "Whenever",
+ "description": "Whenever is a to-do list language by David Morgan-Mar: lines run in no fixed order. Its Hello World program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Whenever is by David Morgan-Mar. A program is a numbered to-do list, and the interpreter picks lines in any order it likes. There is no jump and there are no variables; a line can only add lines to the list or remove them. A line may be deferred until some condition is false, or kept on the list to run again.</p>
+<p>The creator’s page says the real interpreter picks at random, with equal chance. This site fixes the choice: it always takes the lowest-numbered line that is on the list and not deferred. The programs here are written so that their output does not depend on the order.</p>
+<p>Neither source gives a year, so none is shown here.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The statements used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Statements"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>print(e)</code></td><td>Print the value and a newline</td></tr>
+<tr><td><code>n</code>, <code>-n</code>, <code>n#k</code></td><td>Add line n to the list, remove one copy of it, or do that k times</td></tr>
+<tr><td><code>defer(e)</code></td><td>If e is true, skip the line for now and leave it on the list</td></tr>
+<tr><td><code>again(e)</code></td><td>If e is true, run the line but keep it on the list</td></tr>
+<tr><td><code>N(n)</code> <code>U(n)</code></td><td>How many copies of line n are on the list; the character with code n</td></tr>
+<tr><td><code>+ - * / % == != &lt; &lt;= &gt; &gt;= &amp;&amp; || !</code></td><td>Arithmetic, comparison and logic</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}; it prints {{output}} in {{steps}} steps: a single line that prints the text. The list holds that one line, so it runs once.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A countdown that does not depend on the order. It prints {{output2}} in {{steps2}} steps.</p>
+{{trace}}
+<p class="prose">Each line starts on the list once. Line 2 is deferred while line 1 is still on the list, so line 1 goes first and adds four more copies of line 2, which makes five. Each run of line 2 prints how many copies there are, then removes one, so it prints 5, 4, 3, 2, 1. That is one step for line 1 and five for line 2. I also ran the 99 Bottles program from the creator’s page and it gave the expected song, in 298 steps. Not covered: <code>read()</code>, the maths functions beyond the operators listed, and the deprecated <code>forget</code> is accepted but little used. If every line left on the list is deferred, this site stops with an error instead of waiting forever.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underload · Esoteric Languages</title>
+<meta name="description" content="Underload is a stack language whose values are strings of code, with eight commands. Its Hello World program, run here, takes 2 steps.">
+<link rel="canonical" href="https://esoteric-languages.shadw.app/underload">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Underload · Esoteric Languages">
+<meta property="og:description" content="Underload is a stack language whose values are strings of code, with eight commands. Its Hello World program, run here, takes 2 steps.">
+<meta property="og:url" content="https://esoteric-languages.shadw.app/underload">
+<meta property="og:image" content="https://esoteric-languages.shadw.app/og.svg">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-underload">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#000"/><rect x="2" y="2" width="17" height="17" fill="#FF0000"/><rect x="21" y="2" width="9" height="9" fill="#FFFF00"/><rect x="21" y="13" width="9" height="17" fill="#fff"/><rect x="2" y="21" width="17" height="9" fill="#0000FF"/></svg><span>Esoteric<br>Languages</span></a>
+<nav class="top" aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="more.html">More</a></li><li><a href="about.html">About</a></li></ul></nav>
+</header>
+<nav class="chips" aria-label="Languages"><ul><li><a href="brainfuck.html" style="--f:#FF0000;--i:#000">Brainfuck</a></li><li><a href="ook.html" style="--f:#FFFF00;--i:#000">Ook!</a></li><li><a href="befunge.html" style="--f:#00FF00;--i:#000">Befunge</a></li><li><a href="whitespace.html" style="--f:#FFFFFF;--i:#000">Whitespace</a></li><li><a href="piet.html" style="--f:#000000;--i:#fff">Piet</a></li><li><a href="malbolge.html" style="--f:#C00000;--i:#fff">Malbolge</a></li><li><a href="lolcode.html" style="--f:#FF00FF;--i:#000">LOLCODE</a></li><li><a href="chef.html" style="--f:#00FFFF;--i:#000">Chef</a></li><li><a href="shakespeare.html" style="--f:#C0C000;--i:#000">Shakespeare</a></li><li><a href="unlambda.html" style="--f:#C000C0;--i:#fff">Unlambda</a></li><li><a href="false.html" style="--f:#00C000;--i:#000">FALSE</a></li><li><a href="intercal.html" style="--f:#FFC0C0;--i:#000">INTERCAL</a></li><li><a href="rockstar.html" style="--f:#C0C0FF;--i:#000">Rockstar</a></li><li><a href="holyc.html" style="--f:#00C0C0;--i:#000">HolyC</a></li><li><a href="scratch.html" style="--f:#0000FF;--i:#fff">Scratch</a></li><li><a href="underload.html" style="--f:#FFFFC0;--i:#000" aria-current=page>Underload</a></li><li><a href="thue.html" style="--f:#C0FFFF;--i:#000">Thue</a></li><li><a href="subleq.html" style="--f:#FFC0FF;--i:#000">Subleq</a></li><li><a href="whenever.html" style="--f:#C00000;--i:#fff">Whenever</a></li></ul></nav>
+<main id="main">
+<header class="band" style="--f:#FFFFC0;--i:#000"><div class="band-text"><p class="kicker">Esoteric language</p><h1 id="top">Underload</h1><p class="band-line">A stack language whose values are strings of code, run by wrapping, joining and evaluating them.</p><p class="band-by">By ais523, 2006.</p></div><div class="band-glyph" aria-hidden="true"><p class="g g-txt g-extra">(Hello, world!)S</p></div></header>
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Underload is a stack language by ais523, listed on the Esolang wiki as dating from 2006. Its stack holds pieces of text, and a piece of text is also a piece of program. Parentheses push text, <code>*</code> joins two pieces, <code>a</code> wraps one in parentheses, and <code>^</code> runs the top piece as the next part of the program. That last one is the only flow control.</p>
+<p>The wiki says it is Turing complete. Numbers are programs too: <code>::**</code> turns an item into three copies of itself, so it stands for 3.</p>
+<p>This site runs all eight commands. Programs take no input.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The commands</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Commands"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>(…)</code></td><td>Push the text between the matching parentheses</td></tr>
+<tr><td><code>:</code> <code>!</code> <code>~</code></td><td>Duplicate the top, drop it, swap the top two</td></tr>
+<tr><td><code>*</code></td><td>Join the top item onto the end of the one under it</td></tr>
+<tr><td><code>a</code></td><td>Wrap the top item in parentheses</td></tr>
+<tr><td><code>^</code></td><td>Pop the top item and run it as the next part of the program</td></tr>
+<tr><td><code>S</code></td><td>Print the top item and remove it</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">16 characters; it prints <code>Hello, world!</code> in 2 steps: push the text, then print it. The wiki gives this program but does not print its output, which is the pushed text.</p>
+<figure class="prog"><figcaption>hello.ul · 16 characters · <a href="programs/hello.ul" download>download</a></figcaption><pre tabindex="0" aria-label="Underload program"><code>(Hello, world!)S</code></pre></figure>
+<figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/hello.ul
+site/programs/hello.ul: &#x27;Hello, world!&#x27; in 2 steps</pre></figure>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A quine: a program that prints its own source. It prints <code>(a(:^)*S):^</code> in 7 steps.</p>
+<figure class="prog"><figcaption>quine.ul · <a href="programs/quine.ul" download>download</a></figcaption><pre tabindex="0" aria-label="quine.ul"><code>(a(:^)*S):^</code></pre></figure><figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/quine.ul
+&#x27;(a(:^)*S):^&#x27; in 7 steps</pre></figure>
+<p class="prose">The first group holds the program's own recipe: <code>a(:^)*S</code>. The trailing <code>:^</code> copies that group and runs one copy. The copy is wrapped in parentheses by <code>a</code>, then <code>(:^)</code> is joined on and the result is printed. What is printed is the group's wrapped text followed by <code>:^</code>, which is exactly the source. Not covered: the reserved characters <code>[ ] &lt; &gt;</code> and the quote <code>"</code> raise an error here, and so does an unbalanced parenthesis.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul class="sources"><li><a href="https://esolangs.org/wiki/Underload">Esolang wiki: Underload</a></li></ul>
+</section>
+</div>
+<nav class="pager" aria-label="Previous and next"><a href="scratch.html"><span>Previous</span>Scratch</a><a href="thue.html"><span>Next</span>Thue</a></nav>
+
+</main>
+<footer class="foot">
+<p>Every program on this site except the two Scratch blocks and the HolyC programs was run by the site’s own build, with the interpreters in <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/eso">_src/eso</a>. The HolyC programs were run in TempleOS, and the build checks them against <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/design/templeos">the record of that run</a>. Facts about each language link to their sources.</p>
+<p>By SolutionsAsService. This site sets no cookies and collects nothing.</p>
+</footer>
+</body>
+</html>

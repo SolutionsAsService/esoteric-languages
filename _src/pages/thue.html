@@ -1,0 +1,46 @@
+{"title": "Thue",
+ "description": "Thue is a language of string-rewriting rules, made by John Colagioia. Its Hello World program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Thue was made by John Colagioia in 2000, and is based on semi-Thue grammars: rules that rewrite one string into another, one way only. A program is a list of rules written <code>left::=right</code>, then a line holding only <code>::=</code>, then the starting string.</p>
+<p>Each step takes a rule whose left side occurs in the string and replaces that part. When no rule fits, the program stops. A rule whose right side begins with <code>~</code> removes the match and prints the rest. The wiki says the choice of rule and place is arbitrary, so real runs can differ.</p>
+<p>This site fixes the choice so every run is the same: the first rule in the file that fits, at its leftmost occurrence. Printed text has no newline added, and an empty <code>~</code> prints a newline.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The rules used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Rules"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>a::=b</code></td><td>Replace an <code>a</code> in the state with <code>b</code></td></tr>
+<tr><td><code>a::=</code></td><td>Delete an <code>a</code> (empty right side)</td></tr>
+<tr><td><code>a::=~text</code></td><td>Delete an <code>a</code> and print <code>text</code></td></tr>
+<tr><td><code>::=</code></td><td>The line that ends the rules; the starting string follows</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}; it prints {{output}} in {{steps}} steps: one rule fires once, deleting the <code>a</code> in the starting string and printing the text.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">Five <code>a</code> characters, three rules in an order that matters. It prints {{output2}} in {{steps2}} steps.</p>
+{{trace}}
+<p class="prose">The first rule <code>aa::=b</code> turns pairs of <code>a</code> into <code>b</code>, first at the left, which takes two steps and leaves <code>bba</code>. No pair is left, so the next rule that fits is <code>b::=~pair </code>, twice, and last <code>a::=~single </code>. Because this site takes the first fitting rule, the answer is fixed. Not covered: the <code>:::</code> input rule, and a rule with an empty left side and a non-empty right side, both raise an error.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}

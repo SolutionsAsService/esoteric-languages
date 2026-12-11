@@ -1,0 +1,26 @@
+{
+ "key": "thue",
+ "name": "Thue",
+ "module": "thue",
+ "ext": ".thue",
+ "file": "hello.thue",
+ "by": "John Colagioia",
+ "year": 2000,
+ "line": "A language of string-rewriting rules: the program is a rule list and a starting string.",
+ "step": "One rule application, rewriting one occurrence of a left side in the state.",
+ "expect": [
+  "Hello World!",
+  1
+ ],
+ "second": {
+  "file": "pairs.thue",
+  "out": "pair pair single ",
+  "steps": 5
+ },
+ "sources": [
+  [
+   "Esolang wiki: Thue",
+   "https://esolangs.org/wiki/Thue"
+  ]
+ ]
+}

@@ -35,6 +35,34 @@ LANG = json.loads((SRC / 'data/languages.json').read_text(encoding='utf-8'))
 TOS_DIR = SRC / 'design' / 'templeos'
 TOS = json.loads((TOS_DIR / 'run.json').read_text(encoding='utf-8'))
 ELSEWHERE = {'holyc'}
+CORE = list(LANG)   # the fifteen on the poster; the languages below are the shelf under it
+# The later languages: one JSON file each in _src/data/extra/, with its interpreter in _src/eso/ and its page in _src/pages/.
+EXTRA_ORDER = ['deadfish', 'cow', 'chicken', 'fractran', 'arnoldc', 'beatnik', 'wenyan', 'golfscript', 'fish', 'labyrinth',
+               'hexagony', 'snusp', 'underload', 'thue', 'subleq', 'whenever', 'aheui', 'brainflak', 'unary', 'prelude']
+# Piet's 18 colours then white and black, in the order the fields take them, with a readable ink on each.
+FIELD_CYCLE = [(1, 0), (1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (0, 0), (0, 2), (0, 4), (2, 1), (2, 3), (2, 5), (0, 1), (0, 3), (0, 5),
+               (2, 0), (2, 2), (2, 4), 'W', 'K']
+EXTRA = {}
+for _i, _k in enumerate(EXTRA_ORDER):
+    if not (SRC / 'data' / 'extra' / f'{_k}.json').exists():
+        continue   # a language whose files have not landed yet
+    _d = json.loads((SRC / 'data' / 'extra' / f'{_k}.json').read_text(encoding='utf-8'))
+    _f = FIELD_CYCLE[_i % len(FIELD_CYCLE)]
+    _d['field'] = list(_f) if isinstance(_f, tuple) else _f
+    EXTRA[_k] = _d
+for _k, _d in EXTRA.items():
+    LANG[_k] = _d
+# ink: white on a dark field, black otherwise
+def _ink(f):
+    if f == 'K':
+        return '#fff'
+    if f == 'W':
+        return '#000'
+    h = piet.RGB[tuple(f)]
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return '#fff' if 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.36 else '#000'
+for _d in EXTRA.values():
+    _d['ink'] = _ink(_d['field'])
 RUNNABLE = [k for k in LANG if LANG[k]['file'] and k not in ELSEWHERE]
 PAGES = ([('index', 'Index', 'index.html')] + [(k, LANG[k]['name'], f'{k}.html') for k in LANG]
          + [('more', 'More languages', 'more.html'), ('about', 'About', 'about.html')])
@@ -66,6 +94,9 @@ EXPECT2 = {
     'intercal': ('roman.i', 'I\nMCMXCIX\nV\n', 7),
     'rockstar': ('count.rock', '1\n2\n3\n14487\n', 13),
 }
+for _k, _d in EXTRA.items():
+    EXPECT[_k] = (_d['expect'][0], _d['expect'][1])
+    EXPECT2[_k] = (_d['second']['file'], _d['second']['out'], _d['second']['steps'])
 # What the HolyC programs printed in TempleOS, as the pages say it, and the lines typed at its prompt afterwards with
 # what each printed. The build reads these from the recorded run, and stops if the record or a program file changes.
 EXPECT_TOS = {
@@ -101,6 +132,9 @@ def write_programs():
               'hello.spl', 'letters.spl', 'hello.unl', 'skk.unl', 'hello.false', 'countdown.false',
               'hello.i', 'roman.i', 'hello.rock', 'count.rock'):
         shutil.copyfile(SRC / 'programs' / f, d / f)
+    for _d in EXTRA.values():
+        for f in (_d['file'], _d['second']['file']):
+            shutil.copyfile(SRC / 'programs' / f, d / f)
     bf = (SRC / 'programs/hello.bf').read_text(encoding='utf-8')
     (d / 'hello.ook').write_text(langs.bf_to_ook(bf) + '\n', encoding='utf-8', newline='\n')
     (d / 'hello.ws').write_bytes(langs.ws_print('Hello, World!').encode('ascii'))
@@ -264,6 +298,10 @@ def glyph(key):
             text = text.split(']', 1)[1].strip()
             text = '\n'.join(l.strip() for l in text.split('\n') if l.strip())
         return f'<p class="g g-txt g-{key}">{html.escape(text)}</p>'
+    if key in EXTRA:
+        # the program's own text, as far as the field shows it
+        text = PROG[key].strip()
+        return f'<p class="g g-txt g-extra">{html.escape(text[:700])}</p>'
     if key == 'befunge':
         line, visits = befunge_visits()
         n, cw, top = len(line), 20, max(visits)
@@ -309,7 +347,7 @@ def glyph(key):
 # ------------------------------------------------------------------ the poster (landing)
 def poster():
     tiles = []
-    for key in LANG:
+    for key in CORE:
         d = LANG[key]
         if key == 'scratch':
             fig, unit, out = str(len(SCRATCH_BLOCKS)), 'blocks', 'control: not esoteric'
@@ -329,6 +367,20 @@ def poster():
             + (f'<span class="t-note">{html.escape(note)}</span>' if note else '') +
             f'<span class="t-glyph" aria-hidden="true">{glyph(key)}</span></a></li>')
     return f'<ol class="poster" aria-label="The languages on this site">{"".join(tiles)}</ol>'
+
+
+def shelf():
+    """The languages under the poster: a field each, with the program's own text, its steps and what it printed."""
+    cards = []
+    for key, d in EXTRA.items():
+        out, steps = RUN[key]
+        cards.append(
+            f'<li class="card" style="--f:{field(key)};--i:{d["ink"]}"><a href="{key}.html">'
+            f'<span class="c-name">{html.escape(d["name"])}<span class="t-go" aria-hidden="true"> →</span></span>'
+            f'<span class="c-fig"><b>{steps:,}</b> {"step" if steps == 1 else "steps"}</span>'
+            f'<code class="c-out">{shown(out[:60]) + ("…" if len(out) > 60 else "")}</code>'
+            f'<span class="c-glyph" aria-hidden="true">{glyph(key)}</span></a></li>')
+    return f'<ol class="shelf" aria-label="The other languages on this site">{"".join(cards)}</ol>'
 
 
 # ------------------------------------------------------------------ inner-page components
@@ -567,6 +619,13 @@ def expand(key, body):
             return TOS['date']
         if name == 'tosseconds':
             return str(TOS['runs'][arg.strip()]['seconds'])
+        if name == 'shelf':
+            return shelf()
+        if name == 'extrasteps':
+            return ''.join(f'<tr><td><a href="{k}.html">{html.escape(d["name"])}</a></td><td>{html.escape(d["step"])}</td>'
+                           f'<td>{RUN[k][1]:,}</td></tr>' for k, d in EXTRA.items())
+        if name == 'count':
+            return {'all': str(len(LANG)), 'extra': str(len(EXTRA)), 'run': str(len(RUNNABLE))}[arg.strip()]
         if name == 'probe':
             return f'<code>{shown(EXPECT_PROBE)}</code>'
         raise BuildError(f'unknown placeholder {name}')
@@ -592,7 +651,7 @@ def favicon():
 def og():
     cells = []
     widths = [3, 2, 2, 3, 2, 3, 2, 2, 3, 2, 2, 3, 3, 2, 2]  # in 100 px units; three rows of 5 fields
-    for i, key in enumerate(LANG):
+    for i, key in enumerate(CORE):
         w = widths[i] * 100
         row = i // 5
         x = sum(widths[row * 5:i]) * 100
@@ -603,7 +662,7 @@ def og():
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">'
             f'<rect width="1200" height="630" fill="#000"/><rect x="8" y="8" width="1184" height="214" fill="#F4F1EA"/>'
             f'<text x="40" y="110" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="78">Esoteric Languages</text>'
-            f'<text x="40" y="180" font-family="Archivo, Arial, sans-serif" font-size="34">Fifteen ways to say Hello, World!: thirteen run by the site, one in TempleOS</text>'
+            f'<text x="40" y="180" font-family="Archivo, Arial, sans-serif" font-size="34">Thirty-five ways to say Hello, World!: thirty-three run by the site, one in TempleOS</text>'
             f'{"".join(cells)}</svg>\n')
 
 

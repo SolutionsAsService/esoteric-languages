@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whenever · Esoteric Languages</title>
+<meta name="description" content="Whenever is a to-do list language by David Morgan-Mar: lines run in no fixed order. Its Hello World program, run here, takes 1 steps.">
+<link rel="canonical" href="https://esoteric-languages.shadw.app/whenever">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Whenever · Esoteric Languages">
+<meta property="og:description" content="Whenever is a to-do list language by David Morgan-Mar: lines run in no fixed order. Its Hello World program, run here, takes 1 steps.">
+<meta property="og:url" content="https://esoteric-languages.shadw.app/whenever">
+<meta property="og:image" content="https://esoteric-languages.shadw.app/og.svg">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-whenever">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#000"/><rect x="2" y="2" width="17" height="17" fill="#FF0000"/><rect x="21" y="2" width="9" height="9" fill="#FFFF00"/><rect x="21" y="13" width="9" height="17" fill="#fff"/><rect x="2" y="21" width="17" height="9" fill="#0000FF"/></svg><span>Esoteric<br>Languages</span></a>
+<nav class="top" aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="more.html">More</a></li><li><a href="about.html">About</a></li></ul></nav>
+</header>
+<nav class="chips" aria-label="Languages"><ul><li><a href="brainfuck.html" style="--f:#FF0000;--i:#000">Brainfuck</a></li><li><a href="ook.html" style="--f:#FFFF00;--i:#000">Ook!</a></li><li><a href="befunge.html" style="--f:#00FF00;--i:#000">Befunge</a></li><li><a href="whitespace.html" style="--f:#FFFFFF;--i:#000">Whitespace</a></li><li><a href="piet.html" style="--f:#000000;--i:#fff">Piet</a></li><li><a href="malbolge.html" style="--f:#C00000;--i:#fff">Malbolge</a></li><li><a href="lolcode.html" style="--f:#FF00FF;--i:#000">LOLCODE</a></li><li><a href="chef.html" style="--f:#00FFFF;--i:#000">Chef</a></li><li><a href="shakespeare.html" style="--f:#C0C000;--i:#000">Shakespeare</a></li><li><a href="unlambda.html" style="--f:#C000C0;--i:#fff">Unlambda</a></li><li><a href="false.html" style="--f:#00C000;--i:#000">FALSE</a></li><li><a href="intercal.html" style="--f:#FFC0C0;--i:#000">INTERCAL</a></li><li><a href="rockstar.html" style="--f:#C0C0FF;--i:#000">Rockstar</a></li><li><a href="holyc.html" style="--f:#00C0C0;--i:#000">HolyC</a></li><li><a href="scratch.html" style="--f:#0000FF;--i:#fff">Scratch</a></li><li><a href="underload.html" style="--f:#FFFFC0;--i:#000">Underload</a></li><li><a href="thue.html" style="--f:#C0FFFF;--i:#000">Thue</a></li><li><a href="subleq.html" style="--f:#FFC0FF;--i:#000">Subleq</a></li><li><a href="whenever.html" style="--f:#C00000;--i:#fff" aria-current=page>Whenever</a></li></ul></nav>
+<main id="main">
+<header class="band" style="--f:#C00000;--i:#fff"><div class="band-text"><p class="kicker">Esoteric language</p><h1 id="top">Whenever</h1><p class="band-line">A to-do list language: numbered lines are done in no set order, and lines can defer themselves.</p><p class="band-by">By David Morgan-Mar.</p></div><div class="band-glyph" aria-hidden="true"><p class="g g-txt g-extra">1 print(&quot;Hello, world!&quot;);</p></div></header>
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Whenever is by David Morgan-Mar. A program is a numbered to-do list, and the interpreter picks lines in any order it likes. There is no jump and there are no variables; a line can only add lines to the list or remove them. A line may be deferred until some condition is false, or kept on the list to run again.</p>
+<p>The creator’s page says the real interpreter picks at random, with equal chance. This site fixes the choice: it always takes the lowest-numbered line that is on the list and not deferred. The programs here are written so that their output does not depend on the order.</p>
+<p>Neither source gives a year, so none is shown here.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The statements used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Statements"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>print(e)</code></td><td>Print the value and a newline</td></tr>
+<tr><td><code>n</code>, <code>-n</code>, <code>n#k</code></td><td>Add line n to the list, remove one copy of it, or do that k times</td></tr>
+<tr><td><code>defer(e)</code></td><td>If e is true, skip the line for now and leave it on the list</td></tr>
+<tr><td><code>again(e)</code></td><td>If e is true, run the line but keep it on the list</td></tr>
+<tr><td><code>N(n)</code> <code>U(n)</code></td><td>How many copies of line n are on the list; the character with code n</td></tr>
+<tr><td><code>+ - * / % == != &lt; &lt;= &gt; &gt;= &amp;&amp; || !</code></td><td>Arithmetic, comparison and logic</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">25 characters; it prints <code>Hello, world!<span class="nl">↵</span></code> in 1 steps: a single line that prints the text. The list holds that one line, so it runs once.</p>
+<figure class="prog"><figcaption>hello.whenever · 25 characters · <a href="programs/hello.whenever" download>download</a></figcaption><pre tabindex="0" aria-label="Whenever program"><code>1 print(&quot;Hello, world!&quot;);</code></pre></figure>
+<figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/hello.whenever
+site/programs/hello.whenever: &#x27;Hello, world!\n&#x27; in 1 steps</pre></figure>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A countdown that does not depend on the order. It prints <code>5<span class="nl">↵</span>4<span class="nl">↵</span>3<span class="nl">↵</span>2<span class="nl">↵</span>1<span class="nl">↵</span></code> in 6 steps.</p>
+<figure class="prog"><figcaption>count.whenever · <a href="programs/count.whenever" download>download</a></figcaption><pre tabindex="0" aria-label="count.whenever"><code>1 2#4;
+2 defer (1) print(N(2));</code></pre></figure><figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/count.whenever
+&#x27;5\n4\n3\n2\n1\n&#x27; in 6 steps</pre></figure>
+<p class="prose">Each line starts on the list once. Line 2 is deferred while line 1 is still on the list, so line 1 goes first and adds four more copies of line 2, which makes five. Each run of line 2 prints how many copies there are, then removes one, so it prints 5, 4, 3, 2, 1. That is one step for line 1 and five for line 2. I also ran the 99 Bottles program from the creator’s page and it gave the expected song, in 298 steps. Not covered: <code>read()</code>, the maths functions beyond the operators listed, and the deprecated <code>forget</code> is accepted but little used. If every line left on the list is deferred, this site stops with an error instead of waiting forever.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul class="sources"><li><a href="https://esolangs.org/wiki/Whenever">Esolang wiki: Whenever</a></li><li><a href="https://www.dangermouse.net/esoteric/whenever.html">David Morgan-Mar: Whenever</a></li></ul>
+</section>
+</div>
+<nav class="pager" aria-label="Previous and next"><a href="subleq.html"><span>Previous</span>Subleq</a><a href="more.html"><span>Next</span>More languages</a></nav>
+
+</main>
+<footer class="foot">
+<p>Every program on this site except the two Scratch blocks and the HolyC programs was run by the site’s own build, with the interpreters in <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/eso">_src/eso</a>. The HolyC programs were run in TempleOS, and the build checks them against <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/design/templeos">the record of that run</a>. Facts about each language link to their sources.</p>
+<p>By SolutionsAsService. This site sets no cookies and collects nothing.</p>
+</footer>
+</body>
+</html>

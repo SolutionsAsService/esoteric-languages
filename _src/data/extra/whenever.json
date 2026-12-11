@@ -1,0 +1,30 @@
+{
+ "key": "whenever",
+ "name": "Whenever",
+ "module": "whenever",
+ "ext": ".whenever",
+ "file": "hello.whenever",
+ "by": "David Morgan-Mar",
+ "year": null,
+ "line": "A to-do list language: numbered lines are done in no set order, and lines can defer themselves.",
+ "step": "One to-do line executed (a pick that is deferred is not a step).",
+ "expect": [
+  "Hello, world!\n",
+  1
+ ],
+ "second": {
+  "file": "count.whenever",
+  "out": "5\n4\n3\n2\n1\n",
+  "steps": 6
+ },
+ "sources": [
+  [
+   "Esolang wiki: Whenever",
+   "https://esolangs.org/wiki/Whenever"
+  ],
+  [
+   "David Morgan-Mar: Whenever",
+   "https://www.dangermouse.net/esoteric/whenever.html"
+  ]
+ ]
+}

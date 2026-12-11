@@ -1,0 +1,26 @@
+{
+ "key": "underload",
+ "name": "Underload",
+ "module": "underload",
+ "ext": ".ul",
+ "file": "hello.ul",
+ "by": "ais523",
+ "year": 2006,
+ "line": "A stack language whose values are strings of code, run by wrapping, joining and evaluating them.",
+ "step": "One command executed: each of ~ : ! * a ^ S, and each parenthesised group pushed.",
+ "expect": [
+  "Hello, world!",
+  2
+ ],
+ "second": {
+  "file": "quine.ul",
+  "out": "(a(:^)*S):^",
+  "steps": 7
+ },
+ "sources": [
+  [
+   "Esolang wiki: Underload",
+   "https://esolangs.org/wiki/Underload"
+  ]
+ ]
+}

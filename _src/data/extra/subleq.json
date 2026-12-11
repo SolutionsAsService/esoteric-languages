@@ -1,0 +1,26 @@
+{
+ "key": "subleq",
+ "name": "Subleq",
+ "module": "subleq",
+ "ext": ".subleq",
+ "file": "hello.subleq",
+ "by": "unknown",
+ "year": null,
+ "line": "A one-instruction machine: subtract, and jump if the result is zero or less.",
+ "step": "One instruction executed: three words A, B, C read at the instruction pointer.",
+ "expect": [
+  "Hello, World!\n",
+  167
+ ],
+ "second": {
+  "file": "count.subleq",
+  "out": "9876543210",
+  "steps": 40
+ },
+ "sources": [
+  [
+   "Esolang wiki: Subleq",
+   "https://esolangs.org/wiki/Subleq"
+  ]
+ ]
+}
