@@ -1,0 +1,51 @@
+{"title": "Aheui",
+ "description": "Aheui is a grid language whose commands are Hangul syllables, in the style of Befunge. Its Hello World program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Aheui is a grid language like <a href="befunge.html">Befunge</a>, written in Hangul, the Korean alphabet. Every complete syllable is one command, and the three parts of the syllable say three different things: the first consonant is the instruction, the vowel turns the cursor, and the last consonant is the argument of the instruction. A cell that is not a complete syllable is a comment.</p>
+<p>The cursor starts at the top left moving down, and wraps round at the edges. Data lives in 26 stacks and one queue, and a last consonant picks which. An instruction that finds too few values in the current store does nothing except turn the cursor round.</p>
+<p>This site runs the language as the wiki specifies it, apart from input and the extension port. A program that needs either is refused.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The syllables used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Syllables"><table>
+<thead><tr><th>Part</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>ㅏ ㅓ ㅗ ㅜ</td><td>Vowels: move right, left, up, down. ㅑ ㅕ ㅛ ㅠ move two cells</td></tr>
+<tr><td>ㅡ ㅣ ㅢ</td><td>Vowels: reflect the vertical part, the horizontal part, or both, of the direction</td></tr>
+<tr><td>ㄷ ㄸ ㅌ ㄴ ㄹ</td><td>Pop two, push the sum, product, difference (second minus first), quotient, remainder</td></tr>
+<tr><td>ㅂ + last consonant</td><td>Push the number of strokes of that consonant (ㄹ is 5, ㄺ is 7, none is 0)</td></tr>
+<tr><td>ㅁ + ㅇ or ㅎ</td><td>Pop and print as a number, or as a character</td></tr>
+<tr><td>ㅃ ㅍ</td><td>Duplicate the top, swap the top two</td></tr>
+<tr><td>ㅅ ㅆ</td><td>Switch to the store named by the last consonant, or pop and push the value into it</td></tr>
+<tr><td>ㅈ ㅊ</td><td>Compare two values (1 if the second is at least the first); pop and turn round if it is 0</td></tr>
+<tr><td>ㅎ ㅇ</td><td>Stop; do nothing</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}; it is the Hello World printed on the wiki, copied as it stands. It prints {{output}} in {{steps}} steps, in the wiki’s spelling with a small w, ending in a newline. The grid has 8 rows of 8 syllables. It makes its numbers by multiplying stroke counts, for instance the first three syllables push 4 and 4 and multiply them, and it prints each letter as a character.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A second program, written for this site as a table of jamo and turned into syllables by a small helper in the interpreter (it uses the Unicode rule that a syllable is 0xAC00 plus the numbers of its three parts). It prints {{output2}} in {{steps2}} steps.</p>
+{{trace}}
+<p class="prose">The top row runs right: ㅂㅏㄺ pushes 7, ㅂㅏㅄ pushes 6, ㄸ multiplies them, ㅆㅏㄱ moves the 42 into the stack ㄱ and ㅅㅏㄱ makes that stack the current one. The last syllable of the row is ㅃㅜ, which duplicates the top and sends the cursor down. The second row runs left: ㅁㅓㅇ prints 42 as a number, ㅂㅓㄹ pushes 5, ㅃㅓ duplicates it, ㄷㅓ adds them to make 10, ㅁㅓㅎ prints 10 as a character, which is a newline, and ㅎㅓ stops. This program has no loop. The interpreter has the turn-round-on-zero test ㅊ, but no program shown here uses it.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}

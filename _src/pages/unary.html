@@ -1,0 +1,46 @@
+{"title": "Unary",
+ "description": "Unary has one symbol: a program is a count of zeros that encodes Brainfuck. Its Hello World program, decoded and run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>A Unary program is a row of zeros, and nothing else. How many zeros there are is the whole program. To write one, take a <a href="brainfuck.html">Brainfuck</a> program, replace each of its eight commands by a three-bit code (<code>&gt;</code> is 000, <code>&lt;</code> 001, <code>+</code> 010, <code>-</code> 011, <code>.</code> 100, <code>,</code> 101, <code>[</code> 110, <code>]</code> 111), put a 1 in front, and read the bits as one binary number. The program is that many zeros.</p>
+<p>That number grows eightfold with every Brainfuck command, so a real program is far too long to store. The wiki gives the cat program as 56623 zeros, about 7 kilobytes, and says its Hello World has a 66-digit number of zeros.</p>
+<p>This site does not write out the zeros. The program file holds the number in decimal, which is the same program in other notation, and the interpreter decodes it into Brainfuck and runs that. It also accepts a true file of zeros, which is practical only for small ones.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The decoding used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Decoding"><table>
+<thead><tr><th>Step</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>Read the file</td><td>All digits, with the first not 0: that is the number N in decimal. All zeros: N is how many there are</td></tr>
+<tr><td>Binary</td><td>Write N in binary and drop the leading 1. The rest must be a multiple of 3 bits</td></tr>
+<tr><td>Brainfuck</td><td>Each group of 3 bits is one command, from the table above</td></tr>
+<tr><td>Run</td><td>A 30000-cell tape of bytes; <code>,</code> stores 0, since programs take no input</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}. The file is a 96-digit number, about 6.9 × 10<sup>95</sup>. A true Unary file would be that many zeros, which is that many bytes, far more than could ever be stored; this is why the file holds the digits and not the zeros. The number encodes a 106-command Brainfuck program (the same one as on the <a href="brainfuck.html">Brainfuck page</a>), so it prints {{output}} in {{steps}} steps, counting Brainfuck commands, with no comma, as that Brainfuck program has it, and ending in a newline.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A second number, for a Brainfuck countdown. It prints {{output2}} in {{steps2}} steps.</p>
+{{trace}}
+<p class="prose">The number is about 2.7 × 10<sup>34</sup>, which decodes to <code>++++++[&gt;++++++++&lt;-]&gt;+++++&gt;+++++[&lt;.-&gt;-]</code>. The first loop makes 48 in one cell, the character code of 0. Then 5 is added to it to get 53, which is the digit 5, and 5 is put in the next cell as a counter. The last loop prints the digit, takes 1 off it, and takes 1 off the counter, until the counter is 0. The interpreter was also checked on the wiki’s 108-zero program, which decodes to <code>,.</code>, and its 56623-zero cat program, which decodes to <code>,[.,]</code>.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}

@@ -1,0 +1,49 @@
+{"title": "Prelude",
+ "description": "Prelude runs several voices, each with its own stack, together column by column. Its Hello World program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>A Prelude program is a few lines of text, and each line is a voice with a stack of its own. The stacks begin with endless zeros. The program is read in columns: the characters in one column, one from each voice, run at the same moment, and then the next column runs. It is the text form of a language called Fugue, which writes the same program as music.</p>
+<p>The commands are single characters: a digit pushes itself, <code>+</code> and <code>-</code> work on the top two values, <code>#</code> drops one, <code>^</code> and <code>v</code> copy the top of the voice above or below, and <code>!</code> prints a value as a character. A <code>(</code> and <code>)</code> make a loop, and they look at the top of their own voice, but they move every voice. Any other character does nothing.</p>
+<p>The wiki leaves some details open, and this interpreter settles them: what a column that skips or repeats does with its other cells, and how the top and bottom voices see each other. They are listed in the module itself. It does not read input: <code>?</code> pushes 0.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The commands used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Commands"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>0</code> to <code>9</code></td><td>Push that number on this voice</td></tr>
+<tr><td><code>+</code> <code>-</code></td><td>Pop two; push the sum, or the lower one minus the top one</td></tr>
+<tr><td><code>#</code></td><td>Pop and drop</td></tr>
+<tr><td><code>^</code> <code>v</code></td><td>Push a copy of the top of the voice above, or below</td></tr>
+<tr><td><code>!</code></td><td>Pop and print as a character</td></tr>
+<tr><td><code>(</code> <code>)</code></td><td>Skip past the matching <code>)</code> if the top is 0; go back to the matching <code>(</code> if it is not</td></tr>
+<tr><td><code>*</code> on its own line</td><td>The lines after it continue the voices above it</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}; it prints {{output}} in {{steps}} steps, one step for each column, ending in a newline. The wiki gives no Hello World for this language, so this one was generated for the site by <code>make_hello()</code> and checked only against the rules in the module. Voice 1 (the top line) builds each character code from nines and additions, such as 72 for H from eight nines. In one column it drops the number with <code>#</code> while the second voice copies it with <code>^</code>, and a column later the second voice prints it with <code>!</code> while the first is already starting the next letter. The long lines are wrapped with <code>*</code>.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A countdown with a loop. It prints {{output2}} in {{steps2}} steps.</p>
+{{trace}}
+<p class="prose">Voice 1 starts with 5 as the counter. The loop is the <code>(</code> and <code>)</code> in that voice. In each pass the second voice copies the counter with <code>^</code>, adds 9 five times and 3 once, which is 48, the character code of 0, and prints the result. At the same time the first voice pushes 1 and subtracts, so the counter has gone down by one when the <code>)</code> checks it. When it reaches 0 the loop ends and the program is over. Each pass is 15 columns, so this is 77 steps.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}

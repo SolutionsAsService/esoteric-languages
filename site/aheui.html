@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aheui · Esoteric Languages</title>
+<meta name="description" content="Aheui is a grid language whose commands are Hangul syllables, in the style of Befunge. Its Hello World program, run here, takes 64 steps.">
+<link rel="canonical" href="https://esoteric-languages.shadw.app/aheui">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aheui · Esoteric Languages">
+<meta property="og:description" content="Aheui is a grid language whose commands are Hangul syllables, in the style of Befunge. Its Hello World program, run here, takes 64 steps.">
+<meta property="og:url" content="https://esoteric-languages.shadw.app/aheui">
+<meta property="og:image" content="https://esoteric-languages.shadw.app/og.svg">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-aheui">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#000"/><rect x="2" y="2" width="17" height="17" fill="#FF0000"/><rect x="21" y="2" width="9" height="9" fill="#FFFF00"/><rect x="21" y="13" width="9" height="17" fill="#fff"/><rect x="2" y="21" width="17" height="9" fill="#0000FF"/></svg><span>Esoteric<br>Languages</span></a>
+<nav class="top" aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="more.html">More</a></li><li><a href="about.html">About</a></li></ul></nav>
+</header>
+<nav class="chips" aria-label="Languages"><ul><li><a href="brainfuck.html" style="--f:#FF0000;--i:#000">Brainfuck</a></li><li><a href="ook.html" style="--f:#FFFF00;--i:#000">Ook!</a></li><li><a href="befunge.html" style="--f:#00FF00;--i:#000">Befunge</a></li><li><a href="whitespace.html" style="--f:#FFFFFF;--i:#000">Whitespace</a></li><li><a href="piet.html" style="--f:#000000;--i:#fff">Piet</a></li><li><a href="malbolge.html" style="--f:#C00000;--i:#fff">Malbolge</a></li><li><a href="lolcode.html" style="--f:#FF00FF;--i:#000">LOLCODE</a></li><li><a href="chef.html" style="--f:#00FFFF;--i:#000">Chef</a></li><li><a href="shakespeare.html" style="--f:#C0C000;--i:#000">Shakespeare</a></li><li><a href="unlambda.html" style="--f:#C000C0;--i:#fff">Unlambda</a></li><li><a href="false.html" style="--f:#00C000;--i:#000">FALSE</a></li><li><a href="intercal.html" style="--f:#FFC0C0;--i:#000">INTERCAL</a></li><li><a href="rockstar.html" style="--f:#C0C0FF;--i:#000">Rockstar</a></li><li><a href="holyc.html" style="--f:#00C0C0;--i:#000">HolyC</a></li><li><a href="scratch.html" style="--f:#0000FF;--i:#fff">Scratch</a></li><li><a href="deadfish.html" style="--f:#FF0000;--i:#fff">Deadfish</a></li><li><a href="cow.html" style="--f:#FFFF00;--i:#000">COW</a></li><li><a href="chicken.html" style="--f:#00FF00;--i:#000">Chicken</a></li><li><a href="fractran.html" style="--f:#00FFFF;--i:#000">Fractran</a></li><li><a href="underload.html" style="--f:#FFFFC0;--i:#000">Underload</a></li><li><a href="thue.html" style="--f:#C0FFFF;--i:#000">Thue</a></li><li><a href="subleq.html" style="--f:#FFC0FF;--i:#000">Subleq</a></li><li><a href="whenever.html" style="--f:#C00000;--i:#fff">Whenever</a></li><li><a href="aheui.html" style="--f:#00C000;--i:#000" aria-current=page>Aheui</a></li><li><a href="brainflak.html" style="--f:#0000C0;--i:#fff">Brain-Flak</a></li><li><a href="unary.html" style="--f:#FFFFFF;--i:#000">Unary</a></li><li><a href="prelude.html" style="--f:#000000;--i:#fff">Prelude</a></li></ul></nav>
+<main id="main">
+<header class="band" style="--f:#00C000;--i:#000"><div class="band-text"><p class="kicker">Esoteric language</p><h1 id="top">Aheui</h1><p class="band-line">A Befunge-like grid language whose commands are Hangul syllables, with 26 stacks and a queue.</p><p class="band-by">By Puzzlet Chung, 2005.</p></div><div class="band-glyph" aria-hidden="true"><p class="g g-txt g-extra">밤밣따빠밣밟따뿌
+빠맣파빨받밤뚜뭏
+돋밬탕빠맣붏두붇
+볻뫃박발뚷투뭏붖
+뫃도뫃희멓뭏뭏붘
+뫃봌토범더벌뿌뚜
+뽑뽀멓멓더벓뻐뚠
+뽀덩벐멓뻐덕더벅</p></div></header>
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Aheui is a grid language like <a href="befunge.html">Befunge</a>, written in Hangul, the Korean alphabet. Every complete syllable is one command, and the three parts of the syllable say three different things: the first consonant is the instruction, the vowel turns the cursor, and the last consonant is the argument of the instruction. A cell that is not a complete syllable is a comment.</p>
+<p>The cursor starts at the top left moving down, and wraps round at the edges. Data lives in 26 stacks and one queue, and a last consonant picks which. An instruction that finds too few values in the current store does nothing except turn the cursor round.</p>
+<p>This site runs the language as the wiki specifies it, apart from input and the extension port. A program that needs either is refused.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The syllables used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Syllables"><table>
+<thead><tr><th>Part</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>ㅏ ㅓ ㅗ ㅜ</td><td>Vowels: move right, left, up, down. ㅑ ㅕ ㅛ ㅠ move two cells</td></tr>
+<tr><td>ㅡ ㅣ ㅢ</td><td>Vowels: reflect the vertical part, the horizontal part, or both, of the direction</td></tr>
+<tr><td>ㄷ ㄸ ㅌ ㄴ ㄹ</td><td>Pop two, push the sum, product, difference (second minus first), quotient, remainder</td></tr>
+<tr><td>ㅂ + last consonant</td><td>Push the number of strokes of that consonant (ㄹ is 5, ㄺ is 7, none is 0)</td></tr>
+<tr><td>ㅁ + ㅇ or ㅎ</td><td>Pop and print as a number, or as a character</td></tr>
+<tr><td>ㅃ ㅍ</td><td>Duplicate the top, swap the top two</td></tr>
+<tr><td>ㅅ ㅆ</td><td>Switch to the store named by the last consonant, or pop and push the value into it</td></tr>
+<tr><td>ㅈ ㅊ</td><td>Compare two values (1 if the second is at least the first); pop and turn round if it is 0</td></tr>
+<tr><td>ㅎ ㅇ</td><td>Stop; do nothing</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">71 characters; it is the Hello World printed on the wiki, copied as it stands. It prints <code>Hello, world!<span class="nl">↵</span></code> in 64 steps, in the wiki’s spelling with a small w, ending in a newline. The grid has 8 rows of 8 syllables. It makes its numbers by multiplying stroke counts, for instance the first three syllables push 4 and 4 and multiply them, and it prints each letter as a character.</p>
+<figure class="prog"><figcaption>hello.aheui · 71 characters · <a href="programs/hello.aheui" download>download</a></figcaption><pre tabindex="0" aria-label="Aheui program"><code>밤밣따빠밣밟따뿌
+빠맣파빨받밤뚜뭏
+돋밬탕빠맣붏두붇
+볻뫃박발뚷투뭏붖
+뫃도뫃희멓뭏뭏붘
+뫃봌토범더벌뿌뚜
+뽑뽀멓멓더벓뻐뚠
+뽀덩벐멓뻐덕더벅</code></pre></figure>
+<figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/hello.aheui
+site/programs/hello.aheui: &#x27;Hello, world!\n&#x27; in 64 steps</pre></figure>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A second program, written for this site as a table of jamo and turned into syllables by a small helper in the interpreter (it uses the Unicode rule that a syllable is 0xAC00 plus the numbers of its three parts). It prints <code>42<span class="nl">↵</span></code> in 12 steps.</p>
+<figure class="prog"><figcaption>product.aheui · <a href="programs/product.aheui" download>download</a></figcaption><pre tabindex="0" aria-label="product.aheui"><code>밝밦따싹삭뿌
+허멓더뻐벌멍</code></pre></figure><figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/product.aheui
+&#x27;42\n&#x27; in 12 steps</pre></figure>
+<p class="prose">The top row runs right: ㅂㅏㄺ pushes 7, ㅂㅏㅄ pushes 6, ㄸ multiplies them, ㅆㅏㄱ moves the 42 into the stack ㄱ and ㅅㅏㄱ makes that stack the current one. The last syllable of the row is ㅃㅜ, which duplicates the top and sends the cursor down. The second row runs left: ㅁㅓㅇ prints 42 as a number, ㅂㅓㄹ pushes 5, ㅃㅓ duplicates it, ㄷㅓ adds them to make 10, ㅁㅓㅎ prints 10 as a character, which is a newline, and ㅎㅓ stops. This program has no loop. The interpreter has the turn-round-on-zero test ㅊ, but no program shown here uses it.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul class="sources"><li><a href="https://esolangs.org/wiki/Aheui">Esolang wiki: Aheui</a></li></ul>
+</section>
+</div>
+<nav class="pager" aria-label="Previous and next"><a href="whenever.html"><span>Previous</span>Whenever</a><a href="brainflak.html"><span>Next</span>Brain-Flak</a></nav>
+
+</main>
+<footer class="foot">
+<p>Every program on this site except the two Scratch blocks and the HolyC programs was run by the site’s own build, with the interpreters in <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/eso">_src/eso</a>. The HolyC programs were run in TempleOS, and the build checks them against <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/design/templeos">the record of that run</a>. Facts about each language link to their sources.</p>
+<p>By SolutionsAsService. This site sets no cookies and collects nothing.</p>
+</footer>
+</body>
+</html>

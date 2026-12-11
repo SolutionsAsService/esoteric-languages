@@ -1,0 +1,26 @@
+{
+ "key": "brainflak",
+ "name": "Brain-Flak",
+ "module": "brainflak",
+ "ext": ".brainflak",
+ "file": "hello.brainflak",
+ "by": "DJMcMayhem",
+ "year": 2016,
+ "line": "A stack language written in nothing but eight kinds of bracket, with two stacks.",
+ "step": "One step is one bracket group evaluated: a nilad, a finished monad, or one test of a loop condition.",
+ "expect": [
+  "Hello, World!",
+  2349
+ ],
+ "second": {
+  "file": "count.brainflak",
+  "out": "54321",
+  "steps": 308
+ },
+ "sources": [
+  [
+   "Esolang wiki: Brain-Flak",
+   "https://esolangs.org/wiki/Brain-Flak"
+  ]
+ ]
+}

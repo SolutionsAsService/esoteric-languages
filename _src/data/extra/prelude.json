@@ -1,0 +1,26 @@
+{
+ "key": "prelude",
+ "name": "Prelude",
+ "module": "prelude",
+ "ext": ".prelude",
+ "file": "hello.prelude",
+ "by": "Nikita Ayzikovsky",
+ "year": 2005,
+ "line": "A language of parallel voices, each with its own stack, whose instructions run together column by column.",
+ "step": "One step is one column executed: every voice's cell in it runs at once.",
+ "expect": [
+  "Hello, World!\n",
+  265
+ ],
+ "second": {
+  "file": "count.prelude",
+  "out": "54321",
+  "steps": 77
+ },
+ "sources": [
+  [
+   "Esolang wiki: Prelude",
+   "https://esolangs.org/wiki/Prelude"
+  ]
+ ]
+}

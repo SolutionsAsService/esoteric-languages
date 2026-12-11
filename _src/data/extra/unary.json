@@ -1,0 +1,30 @@
+{
+ "key": "unary",
+ "name": "Unary",
+ "module": "unary",
+ "ext": ".unary",
+ "file": "hello.unary",
+ "by": "Lode Vandevenne",
+ "year": 2005,
+ "line": "A language with one symbol: the program is a number of zeros, which encodes a Brainfuck program.",
+ "step": "One step is one Brainfuck command run by the decoded program; decoding is free.",
+ "expect": [
+  "Hello World!\n",
+  906
+ ],
+ "second": {
+  "file": "count.unary",
+  "out": "54321",
+  "steps": 122
+ },
+ "sources": [
+  [
+   "Esolang wiki: Unary",
+   "https://esolangs.org/wiki/Unary"
+  ],
+  [
+   "Esolang wiki: Brainfuck",
+   "https://esolangs.org/wiki/Brainfuck"
+  ]
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "key": "aheui",
+ "name": "Aheui",
+ "module": "aheui",
+ "ext": ".aheui",
+ "file": "hello.aheui",
+ "by": "Puzzlet Chung",
+ "year": 2005,
+ "line": "A Befunge-like grid language whose commands are Hangul syllables, with 26 stacks and a queue.",
+ "step": "One step is the cursor processing one cell of the grid: running its instruction, then moving.",
+ "expect": [
+  "Hello, world!\n",
+  64
+ ],
+ "second": {
+  "file": "product.aheui",
+  "out": "42\n",
+  "steps": 12
+ },
+ "sources": [
+  [
+   "Esolang wiki: Aheui",
+   "https://esolangs.org/wiki/Aheui"
+  ]
+ ]
+}
