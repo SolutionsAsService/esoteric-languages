@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GolfScript · Esoteric Languages</title>
+<meta name="description" content="GolfScript is a stack language built so that very short programs are possible. Its Hello World program, run here, takes 4 steps.">
+<link rel="canonical" href="https://esoteric-languages.shadw.app/golfscript">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GolfScript · Esoteric Languages">
+<meta property="og:description" content="GolfScript is a stack language built so that very short programs are possible. Its Hello World program, run here, takes 4 steps.">
+<meta property="og:url" content="https://esoteric-languages.shadw.app/golfscript">
+<meta property="og:image" content="https://esoteric-languages.shadw.app/og.svg">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-golfscript">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#000"/><rect x="2" y="2" width="17" height="17" fill="#FF0000"/><rect x="21" y="2" width="9" height="9" fill="#FFFF00"/><rect x="21" y="13" width="9" height="17" fill="#fff"/><rect x="2" y="21" width="17" height="9" fill="#0000FF"/></svg><span>Esoteric<br>Languages</span></a>
+<nav class="top" aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="more.html">More</a></li><li><a href="about.html">About</a></li></ul></nav>
+</header>
+<nav class="chips" aria-label="Languages"><ul><li><a href="brainfuck.html" style="--f:#FF0000;--i:#000">Brainfuck</a></li><li><a href="ook.html" style="--f:#FFFF00;--i:#000">Ook!</a></li><li><a href="befunge.html" style="--f:#00FF00;--i:#000">Befunge</a></li><li><a href="whitespace.html" style="--f:#FFFFFF;--i:#000">Whitespace</a></li><li><a href="piet.html" style="--f:#000000;--i:#fff">Piet</a></li><li><a href="malbolge.html" style="--f:#C00000;--i:#fff">Malbolge</a></li><li><a href="lolcode.html" style="--f:#FF00FF;--i:#000">LOLCODE</a></li><li><a href="chef.html" style="--f:#00FFFF;--i:#000">Chef</a></li><li><a href="shakespeare.html" style="--f:#C0C000;--i:#000">Shakespeare</a></li><li><a href="unlambda.html" style="--f:#C000C0;--i:#fff">Unlambda</a></li><li><a href="false.html" style="--f:#00C000;--i:#000">FALSE</a></li><li><a href="intercal.html" style="--f:#FFC0C0;--i:#000">INTERCAL</a></li><li><a href="rockstar.html" style="--f:#C0C0FF;--i:#000">Rockstar</a></li><li><a href="holyc.html" style="--f:#00C0C0;--i:#000">HolyC</a></li><li><a href="scratch.html" style="--f:#0000FF;--i:#fff">Scratch</a></li><li><a href="deadfish.html" style="--f:#FF0000;--i:#fff">Deadfish</a></li><li><a href="cow.html" style="--f:#FFFF00;--i:#000">COW</a></li><li><a href="chicken.html" style="--f:#00FF00;--i:#000">Chicken</a></li><li><a href="fractran.html" style="--f:#00FFFF;--i:#000">Fractran</a></li><li><a href="arnoldc.html" style="--f:#0000FF;--i:#fff">ArnoldC</a></li><li><a href="beatnik.html" style="--f:#FF00FF;--i:#fff">Beatnik</a></li><li><a href="wenyan.html" style="--f:#FFC0C0;--i:#000">Wenyan</a></li><li><a href="golfscript.html" style="--f:#C0FFC0;--i:#000" aria-current=page>GolfScript</a></li><li><a href="fish.html" style="--f:#C0C0FF;--i:#000">&gt;&lt;&gt;</a></li><li><a href="labyrinth.html" style="--f:#C0C000;--i:#000">Labyrinth</a></li><li><a href="hexagony.html" style="--f:#00C0C0;--i:#000">Hexagony</a></li><li><a href="snusp.html" style="--f:#C000C0;--i:#fff">SNUSP</a></li><li><a href="underload.html" style="--f:#FFFFC0;--i:#000">Underload</a></li><li><a href="thue.html" style="--f:#C0FFFF;--i:#000">Thue</a></li><li><a href="subleq.html" style="--f:#FFC0FF;--i:#000">Subleq</a></li><li><a href="whenever.html" style="--f:#C00000;--i:#fff">Whenever</a></li><li><a href="aheui.html" style="--f:#00C000;--i:#000">Aheui</a></li><li><a href="brainflak.html" style="--f:#0000C0;--i:#fff">Brain-Flak</a></li><li><a href="unary.html" style="--f:#FFFFFF;--i:#000">Unary</a></li><li><a href="prelude.html" style="--f:#000000;--i:#fff">Prelude</a></li></ul></nav>
+<main id="main">
+<header class="band" style="--f:#C0FFC0;--i:#000"><div class="band-text"><p class="kicker">Esoteric language</p><h1 id="top">GolfScript</h1><p class="band-line">A stack language made for very short programs, where one symbol does a whole operation.</p><p class="band-by">By Darren Smith, 2007.</p></div><div class="band-glyph" aria-hidden="true"><p class="g g-txt g-extra">&quot;Hello, World!&quot;</p></div></header>
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>GolfScript is a stack language for code golf, the contest of solving a problem in the fewest characters. It was written by Darren Smith in Ruby, and the Esolang wiki lists it under 2007. Short programs come from single-symbol operators that each do a large job, and from operators that change meaning with the types of the values they are given.</p>
+<p>A program is a list of tokens. Numbers, strings, arrays and blocks are pushed on the stack. A variable is pushed too, unless it holds a block, which is then run. The operators are variables set up in advance, and <code>:x</code> stores the top of the stack in <code>x</code> without popping it. A block is code in braces, run by operators such as <code>%</code> (map) and <code>*</code> (repeat or fold). When the program ends, everything left on the stack is printed with no separators.</p>
+<p>This site runs a subset: integers, strings, arrays, blocks, variables and the common operators in the table. The interpreter follows the structure of the reference interpreter, and the program on the wiki that prints its own source runs here and prints it.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The operators used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Operators"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>5</code> <code>"text"</code> <code>'text'</code></td><td>Push an integer or a string. Escapes are <code>\n \t \r \0 \e \\ \" \'</code> and <code>\xHH</code>; Ruby code inside strings is not run</td></tr>
+<tr><td><code>[ … ]</code> <code>{ … }</code></td><td>Collect the values between into an array; push a block</td></tr>
+<tr><td><code>;</code> <code>.</code> <code>\</code> <code>@</code></td><td>Pop; duplicate; swap the top two; bring the third to the top</td></tr>
+<tr><td><code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code></td><td>Arithmetic on integers. On arrays and strings: join together, remove, repeat or join with a separator, split, pick every nth. On a block and an array: fold, each, map</td></tr>
+<tr><td><code>&lt;</code> <code>&gt;</code> <code>=</code> <code>!</code></td><td>Compare, index or take from a sequence, and negate</td></tr>
+<tr><td><code>&amp;</code> <code>|</code> <code>^</code></td><td>And, or, xor; on arrays, the set versions</td></tr>
+<tr><td><code>(</code> <code>)</code></td><td>Subtract or add 1; on an array, split off its first or last item</td></tr>
+<tr><td><code>,</code> <code>$</code> <code>?</code></td><td>Make 0 to n−1, take the length, or filter with a block; copy from the stack or sort; power or search</td></tr>
+<tr><td><code>~</code> <code>`</code></td><td>Evaluate, or spread an array; show as source text</td></tr>
+<tr><td><code>if</code> <code>do</code> <code>while</code> <code>until</code> <code>and</code> <code>or</code> <code>xor</code></td><td>Choose between two blocks; loop; logic</td></tr>
+<tr><td><code>print</code> <code>puts</code> <code>p</code> <code>n</code> <code>abs</code> <code>zip</code> <code>base</code></td><td>Print; print with a newline; print as source with a newline; a newline string; absolute value; transpose; convert base</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">15 characters; it prints <code>Hello, World!<span class="nl">↵</span></code> in 4 steps. The program is only a string. Whatever is left on the stack is printed when the program ends, followed by a newline. Pushing the string is 1 step, and the final print is 3 more (<code>print</code>, <code>n</code>, <code>print</code>), which is the 4.</p>
+<figure class="prog"><figcaption>hello.gs · 15 characters · <a href="programs/hello.gs" download>download</a></figcaption><pre tabindex="0" aria-label="GolfScript program"><code>&quot;Hello, World!&quot;</code></pre></figure>
+<figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/hello.gs
+site/programs/hello.gs: &#x27;Hello, World!\n&#x27; in 4 steps</pre></figure>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">The squares of 1 to 10, with a block mapped over an array. It prints <code>1 4 9 16 25 36 49 64 81 100<span class="nl">↵</span></code> in 41 steps.</p>
+<figure class="prog"><figcaption>squares.gs · <a href="programs/squares.gs" download>download</a></figcaption><pre tabindex="0" aria-label="squares.gs"><code>10,{)}%{.*}%&quot; &quot;*</code></pre></figure><figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/squares.gs
+&#x27;1 4 9 16 25 36 49 64 81 100\n&#x27; in 41 steps</pre></figure>
+<p class="prose"><code>10,</code> makes the array 0 to 9. <code>{)}%</code> maps a block that adds 1 to each item, giving 1 to 10. <code>{.*}%</code> maps a block that duplicates the item and multiplies the two copies, which squares it. <code>" "*</code> joins the array with a space between items. A mapped block counts its tokens again for each item, which is where most of the steps go: the first block has one token and the second has two, over 10 items, which is 30 of the 41. This interpreter was written from the reference source and the syntax and built-ins pages, and the reference interpreter itself was not run beside it, so only the programs shown here are claimed to match.</p>
+<p class="prose">Left out: <code>rand</code>, input from standard input, Ruby inside strings, negative exponents, and blocks given to <code>-</code>, <code>|</code>, <code>&amp;</code> or <code>^</code>. Integers have no fixed size, as in the reference.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul class="sources"><li><a href="https://esolangs.org/wiki/GolfScript">Esolang wiki: GolfScript</a></li><li><a href="http://www.golfscript.com/golfscript/">GolfScript home page</a></li><li><a href="http://www.golfscript.com/golfscript/syntax.html">GolfScript syntax</a></li><li><a href="http://www.golfscript.com/golfscript/builtin.html">GolfScript built-ins</a></li><li><a href="http://www.golfscript.com/golfscript/golfscript.rb">golfscript.rb, the reference interpreter</a></li></ul>
+</section>
+</div>
+<nav class="pager" aria-label="Previous and next"><a href="wenyan.html"><span>Previous</span>Wenyan</a><a href="fish.html"><span>Next</span>&gt;&lt;&gt;</a></nav>
+
+</main>
+<footer class="foot">
+<p>Every program on this site except the two Scratch blocks and the HolyC programs was run by the site’s own build, with the interpreters in <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/eso">_src/eso</a>. The HolyC programs were run in TempleOS, and the build checks them against <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/design/templeos">the record of that run</a>. Facts about each language link to their sources.</p>
+<p>By SolutionsAsService. This site sets no cookies and collects nothing.</p>
+</footer>
+</body>
+</html>

@@ -6,7 +6,7 @@
 <section class="section" aria-labelledby="what-h">
 <h2 id="what-h">What it is</h2>
 <div class="prose">
-<p>&gt;&lt;&gt;, said as “fish”, is a stack language laid out on a grid, as <a href="befunge.html">Befunge</a> is. An instruction pointer starts at the top left and moves right. Arrows and mirrors turn it, and it wraps round when it reaches an edge. It runs until it meets <code>;</code> or an error. The name is the shape of a fish, and the arrows in the code often look like one too. The Esolang wiki credits Harpyon with inventing it in 2009.</p>
+<p>&gt;&lt;&gt;, said as “fish”, is a stack language laid out on a grid, as <a href="befunge.html">Befunge</a> is. An instruction pointer starts at the top left and moves right. Arrows and mirrors turn it, and it wraps round when it reaches an edge. It runs until it meets <code>;</code> or an error. The Esolang wiki credits Harpyon with inventing it in 2009.</p>
 <p>Numbers are written in hexadecimal, one digit per cell: <code>0</code> to <code>f</code>. A quote switches to string mode, where every cell until the next quote pushes its character code. A program can also read and write its own grid with <code>g</code> and <code>p</code>. The one thing it has that Befunge lacks is a stack of stacks: <code>[</code> opens a new stack with some values moved over and <code>]</code> closes it.</p>
 <p>This site runs nearly all of it. It does not run <code>i</code> (input), because the programs here take none, and it does not run <code>x</code> (a random direction), because then a run could not be repeated.</p>
 </div>
@@ -49,7 +49,7 @@
 
 <section class="section" aria-labelledby="not-h">
 <h2 id="not-h">What is not covered</h2>
-<p class="prose">Input (<code>i</code>) and the random direction (<code>x</code>) are left out. The wiki’s Hello World programs were checked: the string one, the one that spells it from a single golfed trick, and the two that use only arithmetic all print the same text here. The new-stack instructions <code>[</code> and <code>]</code>, <code>g</code> and <code>p</code> are implemented from the wiki’s description, but no program on this site uses them, and none of the wiki’s examples that rely on them was run. The grid is padded to a rectangle, so a jump or a wrap goes by the longest row.</p>
+<p class="prose">Input (<code>i</code>) and the random direction (<code>x</code>) are left out. The wiki’s Hello World programs were checked: the one with a string, the shortest one, and the two that use only arithmetic all print the same text here. The new-stack instructions <code>[</code> and <code>]</code>, <code>g</code> and <code>p</code> are implemented from the wiki’s description, but no program on this site uses them, and none of the wiki’s examples that rely on them was run. The grid is padded to a rectangle, so a jump or a wrap goes by the longest row.</p>
 </section>
 
 <section class="section" aria-labelledby="src-h">

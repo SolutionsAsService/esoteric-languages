@@ -1,0 +1,26 @@
+{
+ "key": "snusp",
+ "name": "SNUSP",
+ "module": "snusp",
+ "ext": ".snusp",
+ "file": "hello.snusp",
+ "by": "Daniel Brockman",
+ "year": 2003,
+ "line": "Brainfuck on a two-dimensional code space, with a call stack for subroutines.",
+ "step": "One step is one cell executed by the instruction pointer; cells skipped by ! or a taken ? are not counted.",
+ "expect": [
+  "Hello, world!\n",
+  436
+ ],
+ "second": {
+  "file": "count.snusp",
+  "out": "0123456789",
+  "steps": 193
+ },
+ "sources": [
+  [
+   "Esolang wiki: SNUSP",
+   "https://esolangs.org/wiki/SNUSP"
+  ]
+ ]
+}

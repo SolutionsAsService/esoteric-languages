@@ -1,0 +1,54 @@
+{"title": "GolfScript",
+ "description": "GolfScript is a stack language built so that very short programs are possible. Its Hello World program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>GolfScript is a stack language for code golf, the contest of solving a problem in the fewest characters. It was written by Darren Smith in Ruby, and the Esolang wiki lists it under 2007. Short programs come from single-symbol operators that each do a large job, and from operators that change meaning with the types of the values they are given.</p>
+<p>A program is a list of tokens. Numbers, strings, arrays and blocks are pushed on the stack. A variable is pushed too, unless it holds a block, which is then run. The operators are variables set up in advance, and <code>:x</code> stores the top of the stack in <code>x</code> without popping it. A block is code in braces, run by operators such as <code>%</code> (map) and <code>*</code> (repeat or fold). When the program ends, everything left on the stack is printed with no separators.</p>
+<p>This site runs a subset: integers, strings, arrays, blocks, variables and the common operators in the table. The interpreter follows the structure of the reference interpreter, and the program on the wiki that prints its own source runs here and prints it.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The operators used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Operators"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>5</code> <code>"text"</code> <code>'text'</code></td><td>Push an integer or a string. Escapes are <code>\n \t \r \0 \e \\ \" \'</code> and <code>\xHH</code>; Ruby code inside strings is not run</td></tr>
+<tr><td><code>[ … ]</code> <code>{ … }</code></td><td>Collect the values between into an array; push a block</td></tr>
+<tr><td><code>;</code> <code>.</code> <code>\</code> <code>@</code></td><td>Pop; duplicate; swap the top two; bring the third to the top</td></tr>
+<tr><td><code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code></td><td>Arithmetic on integers. On arrays and strings: join together, remove, repeat or join with a separator, split, pick every nth. On a block and an array: fold, each, map</td></tr>
+<tr><td><code>&lt;</code> <code>&gt;</code> <code>=</code> <code>!</code></td><td>Compare, index or take from a sequence, and negate</td></tr>
+<tr><td><code>&amp;</code> <code>|</code> <code>^</code></td><td>And, or, xor; on arrays, the set versions</td></tr>
+<tr><td><code>(</code> <code>)</code></td><td>Subtract or add 1; on an array, split off its first or last item</td></tr>
+<tr><td><code>,</code> <code>$</code> <code>?</code></td><td>Make 0 to n−1, take the length, or filter with a block; copy from the stack or sort; power or search</td></tr>
+<tr><td><code>~</code> <code>`</code></td><td>Evaluate, or spread an array; show as source text</td></tr>
+<tr><td><code>if</code> <code>do</code> <code>while</code> <code>until</code> <code>and</code> <code>or</code> <code>xor</code></td><td>Choose between two blocks; loop; logic</td></tr>
+<tr><td><code>print</code> <code>puts</code> <code>p</code> <code>n</code> <code>abs</code> <code>zip</code> <code>base</code></td><td>Print; print with a newline; print as source with a newline; a newline string; absolute value; transpose; convert base</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}; it prints {{output}} in {{steps}} steps. The program is only a string. Whatever is left on the stack is printed when the program ends, followed by a newline. Pushing the string is 1 step, and the final print is 3 more (<code>print</code>, <code>n</code>, <code>print</code>), which is the 4.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">The squares of 1 to 10, with a block mapped over an array. It prints {{output2}} in {{steps2}} steps.</p>
+{{trace}}
+<p class="prose"><code>10,</code> makes the array 0 to 9. <code>{)}%</code> maps a block that adds 1 to each item, giving 1 to 10. <code>{.*}%</code> maps a block that duplicates the item and multiplies the two copies, which squares it. <code>" "*</code> joins the array with a space between items. A mapped block counts its tokens again for each item, which is where most of the steps go: the first block has one token and the second has two, over 10 items, which is 30 of the 41. This interpreter was written from the reference source and the syntax and built-ins pages, and the reference interpreter itself was not run beside it, so only the programs shown here are claimed to match.</p>
+<p class="prose">Left out: <code>rand</code>, input from standard input, Ruby inside strings, negative exponents, and blocks given to <code>-</code>, <code>|</code>, <code>&amp;</code> or <code>^</code>. Integers have no fixed size, as in the reference.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}

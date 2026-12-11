@@ -1,0 +1,26 @@
+{
+ "key": "hexagony",
+ "name": "Hexagony",
+ "module": "hexagony",
+ "ext": ".hxg",
+ "file": "hello.hxg",
+ "by": "Martin Ender",
+ "year": null,
+ "line": "A language whose source is a regular hexagon walked by six pointers, with memory on the edges of a hexagonal grid.",
+ "step": "One step is one command executed by the active instruction pointer, followed by its move.",
+ "expect": [
+  "Hello, World!",
+  36
+ ],
+ "second": {
+  "file": "multiply.hxg",
+  "out": "42",
+  "steps": 9
+ },
+ "sources": [
+  [
+   "Esolang wiki: Hexagony",
+   "https://esolangs.org/wiki/Hexagony"
+  ]
+ ]
+}

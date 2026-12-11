@@ -1,0 +1,26 @@
+{
+ "key": "labyrinth",
+ "name": "Labyrinth",
+ "module": "labyrinth",
+ "ext": ".lab",
+ "file": "hello.lab",
+ "by": "Martin Ender",
+ "year": null,
+ "line": "A stack language with no control-flow commands: the maze layout decides where the pointer goes.",
+ "step": "One step is one command executed, followed by the choice of direction and one move.",
+ "expect": [
+  "Hello, World!",
+  46
+ ],
+ "second": {
+  "file": "count.lab",
+  "out": "1\n2\n3\n4\n5\n",
+  "steps": 90
+ },
+ "sources": [
+  [
+   "Esolang wiki: Labyrinth",
+   "https://esolangs.org/wiki/Labyrinth"
+  ]
+ ]
+}

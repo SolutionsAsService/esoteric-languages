@@ -1,0 +1,57 @@
+{"title": "Labyrinth",
+ "description": "Labyrinth is a stack language with no control-flow commands: the maze decides the path. Its Hello World program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Labyrinth is a stack language whose source code is a maze. The Esolang wiki credits Martin Ender with it. The pointer starts at the first command it finds in reading order, heading right, and follows the corridors of commands. Spaces, most letters and the brackets are walls. There are no loop or branch commands at all: the shape of the maze is the control flow.</p>
+<p>Where a corridor splits, the pointer looks at the top of the main stack. Zero goes straight on, a negative number turns left and a positive number turns right. A dead end turns the pointer round. A second stack, the auxiliary one, holds values aside, and both stacks have zeros below their bottoms. Four commands, <code>&lt;</code> <code>&gt;</code> <code>^</code> <code>v</code>, shift a row or column of the maze itself by one cell, so the program can rewrite its own layout.</p>
+<p>This site runs the whole command set, but programs take no input, so the input commands give the values an empty input would.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The commands used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Commands"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>0</code> to <code>9</code></td><td>Multiply the top by 10, then add the digit (subtract it if the top is negative)</td></tr>
+<tr><td><code>_</code> <code>)</code> <code>(</code></td><td>Push 0, add one to the top, take one off the top</td></tr>
+<tr><td><code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code></td><td>Arithmetic on the top two values; division rounds down</td></tr>
+<tr><td><code>&amp;</code> <code>|</code> <code>$</code> <code>~</code> <code>`</code></td><td>Bitwise and, or, xor, not; negate</td></tr>
+<tr><td><code>:</code> <code>;</code> <code>#</code></td><td>Duplicate, drop, push the stack’s depth</td></tr>
+<tr><td><code>}</code> <code>{</code> <code>=</code></td><td>Move a value to the auxiliary stack, bring it back, swap the two tops</td></tr>
+<tr><td><code>.</code> <code>!</code> <code>\</code></td><td>Print a character, print a number, print a newline</td></tr>
+<tr><td><code>"</code> <code>'</code></td><td>Do nothing, but are not walls</td></tr>
+<tr><td><code>&lt;</code> <code>&gt;</code> <code>^</code> <code>v</code></td><td>Shift a row or column of the maze</td></tr>
+<tr><td><code>@</code></td><td>Stop</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}; it prints {{output}} in {{steps}} steps, and it is the first Hello World on the Esolang wiki. It is one straight corridor. Each number is typed digit by digit and printed with <code>.</code>, and the colon copies the 108 so that the two l’s come out together. The corridor has no junction, so the pointer never has to choose.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A loop counting from 1 to 5, made only of layout. It prints {{output2}} in {{steps2}} steps. This program is not from the wiki.</p>
+{{trace}}
+<p class="prose">The first row adds one to the counter, copies it, prints one copy and a newline, then copies it again, pushes 5 and subtracts. The quote at the end of the row is a no-op that has three neighbours: the cell before it, the <code>@</code> after it and the semicolon below it. That makes it a junction. When the counter is below 5 the difference is negative, so the pointer turns left, finds a wall, and is sent the other way, down. The semicolon drops the difference, and the pointer runs along the bottom row and up the left column back to the <code>)</code>. At 5 the difference is 0 and the pointer goes straight on to the <code>@</code>.</p>
+</section>
+
+<section class="section" aria-labelledby="not-h">
+<h2 id="not-h">What is not covered</h2>
+<p class="prose">Input is not read: <code>,</code> pushes -1 and <code>?</code> pushes 0, the values for an empty input. The random choice in a left-right corridor with a 0 on top, which the wiki describes, stops the run with an error, so that runs repeat. A junction reads the top of the stack without removing it: that is how the wiki’s truth machine and FizzBuzz come out right. The interpreter was checked against the wiki’s examples that need no input: both Hello Worlds with numbers, the one with no numbers, the truth machine (with a 0 as its input) and FizzBuzz, whose 100 lines match a plain Python version. The four shift commands are written from the wiki’s description but no example on this page uses them, and none of the wiki’s examples that does was run.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}

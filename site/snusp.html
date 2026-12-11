@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNUSP · Esoteric Languages</title>
+<meta name="description" content="SNUSP is Brainfuck on a two-dimensional code space, with a call stack. Its Hello World program, run here, takes 436 steps.">
+<link rel="canonical" href="https://esoteric-languages.shadw.app/snusp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SNUSP · Esoteric Languages">
+<meta property="og:description" content="SNUSP is Brainfuck on a two-dimensional code space, with a call stack. Its Hello World program, run here, takes 436 steps.">
+<meta property="og:url" content="https://esoteric-languages.shadw.app/snusp">
+<meta property="og:image" content="https://esoteric-languages.shadw.app/og.svg">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-snusp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#000"/><rect x="2" y="2" width="17" height="17" fill="#FF0000"/><rect x="21" y="2" width="9" height="9" fill="#FFFF00"/><rect x="21" y="13" width="9" height="17" fill="#fff"/><rect x="2" y="21" width="17" height="9" fill="#0000FF"/></svg><span>Esoteric<br>Languages</span></a>
+<nav class="top" aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="more.html">More</a></li><li><a href="about.html">About</a></li></ul></nav>
+</header>
+<nav class="chips" aria-label="Languages"><ul><li><a href="brainfuck.html" style="--f:#FF0000;--i:#000">Brainfuck</a></li><li><a href="ook.html" style="--f:#FFFF00;--i:#000">Ook!</a></li><li><a href="befunge.html" style="--f:#00FF00;--i:#000">Befunge</a></li><li><a href="whitespace.html" style="--f:#FFFFFF;--i:#000">Whitespace</a></li><li><a href="piet.html" style="--f:#000000;--i:#fff">Piet</a></li><li><a href="malbolge.html" style="--f:#C00000;--i:#fff">Malbolge</a></li><li><a href="lolcode.html" style="--f:#FF00FF;--i:#000">LOLCODE</a></li><li><a href="chef.html" style="--f:#00FFFF;--i:#000">Chef</a></li><li><a href="shakespeare.html" style="--f:#C0C000;--i:#000">Shakespeare</a></li><li><a href="unlambda.html" style="--f:#C000C0;--i:#fff">Unlambda</a></li><li><a href="false.html" style="--f:#00C000;--i:#000">FALSE</a></li><li><a href="intercal.html" style="--f:#FFC0C0;--i:#000">INTERCAL</a></li><li><a href="rockstar.html" style="--f:#C0C0FF;--i:#000">Rockstar</a></li><li><a href="holyc.html" style="--f:#00C0C0;--i:#000">HolyC</a></li><li><a href="scratch.html" style="--f:#0000FF;--i:#fff">Scratch</a></li><li><a href="deadfish.html" style="--f:#FF0000;--i:#fff">Deadfish</a></li><li><a href="cow.html" style="--f:#FFFF00;--i:#000">COW</a></li><li><a href="chicken.html" style="--f:#00FF00;--i:#000">Chicken</a></li><li><a href="fractran.html" style="--f:#00FFFF;--i:#000">Fractran</a></li><li><a href="arnoldc.html" style="--f:#0000FF;--i:#fff">ArnoldC</a></li><li><a href="beatnik.html" style="--f:#FF00FF;--i:#fff">Beatnik</a></li><li><a href="wenyan.html" style="--f:#FFC0C0;--i:#000">Wenyan</a></li><li><a href="golfscript.html" style="--f:#C0FFC0;--i:#000">GolfScript</a></li><li><a href="fish.html" style="--f:#C0C0FF;--i:#000">&gt;&lt;&gt;</a></li><li><a href="labyrinth.html" style="--f:#C0C000;--i:#000">Labyrinth</a></li><li><a href="hexagony.html" style="--f:#00C0C0;--i:#000">Hexagony</a></li><li><a href="snusp.html" style="--f:#C000C0;--i:#fff" aria-current=page>SNUSP</a></li><li><a href="underload.html" style="--f:#FFFFC0;--i:#000">Underload</a></li><li><a href="thue.html" style="--f:#C0FFFF;--i:#000">Thue</a></li><li><a href="subleq.html" style="--f:#FFC0FF;--i:#000">Subleq</a></li><li><a href="whenever.html" style="--f:#C00000;--i:#fff">Whenever</a></li><li><a href="aheui.html" style="--f:#00C000;--i:#000">Aheui</a></li><li><a href="brainflak.html" style="--f:#0000C0;--i:#fff">Brain-Flak</a></li><li><a href="unary.html" style="--f:#FFFFFF;--i:#000">Unary</a></li><li><a href="prelude.html" style="--f:#000000;--i:#fff">Prelude</a></li></ul></nav>
+<main id="main">
+<header class="band" style="--f:#C000C0;--i:#fff"><div class="band-text"><p class="kicker">Esoteric language</p><h1 id="top">SNUSP</h1><p class="band-line">Brainfuck on a two-dimensional code space, with a call stack for subroutines.</p><p class="band-by">By Daniel Brockman, 2003.</p></div><div class="band-glyph" aria-hidden="true"><p class="g g-txt g-extra">/@@@@++++#               #+++@@\                #-----@@@\n
+$@\H.@/e.+++++++l.l.+++o.&gt;&gt;++++.&lt; .&lt;@/w.@\o.+++r.++@\l.@\d.&gt;+.@/.#
+  \@@@@=&gt;++++&gt;+++++&lt;&lt;@+++++#       #---@@/!=========/!==/</p></div></header>
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>SNUSP stands for SNUSP’s Not Unix, but a Structured Path. The Esolang wiki says Daniel Brockman invented it around September 2003, soon after the language PATH came out, and that it has three levels. Core SNUSP is <a href="brainfuck.html">Brainfuck</a> with two-dimensional control flow: the six tape commands are the same, and the brackets are replaced by mirrors and skips. Modular SNUSP adds subroutines. Bloated SNUSP adds threads and a two-dimensional tape.</p>
+<p>The pointer starts at <code>$</code>, or at the top left if there is none, moving right. <code>/</code> and <code>\</code> are mirrors, <code>!</code> skips the next cell, and <code>?</code> skips it if the current tape cell is zero. Every other character does nothing, which is why programs are drawn with <code>=</code> and <code>|</code> to show paths. The pointer does not wrap: leaving the code ends the program.</p>
+<p>This site runs Core and Modular SNUSP. In Modular, <code>@</code> saves the position and direction on a call stack and <code>#</code> returns to it, and with an empty stack <code>#</code> ends the program.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The commands used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Commands"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>&gt;</code> <code>&lt;</code></td><td>Move the tape pointer right or left</td></tr>
+<tr><td><code>+</code> <code>-</code></td><td>Add one to the tape cell, take one off</td></tr>
+<tr><td><code>.</code></td><td>Print the tape cell as a character</td></tr>
+<tr><td><code>/</code> <code>\</code></td><td>Mirrors: turn the code pointer a quarter turn</td></tr>
+<tr><td><code>!</code> <code>?</code></td><td>Skip the next cell; skip it only if the tape cell is zero</td></tr>
+<tr><td><code>@</code> <code>#</code></td><td>Enter a subroutine, leave it (and end the program if none is open)</td></tr>
+<tr><td><code>$</code></td><td>Where the pointer starts</td></tr>
+<tr><td>anything else</td><td>No-op</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">184 characters; it prints <code>Hello, world!<span class="nl">↵</span></code> in 436 steps. The text ends in a newline, and that is why the output ends there. This is the Hello World from the Esolang wiki, and it makes each letter’s code by calling small subroutines that build up a number with <code>@</code> and <code>#</code>, which is why it has so many steps.</p>
+<figure class="prog"><figcaption>hello.snusp · 184 characters · <a href="programs/hello.snusp" download>download</a></figcaption><pre tabindex="0" aria-label="SNUSP program"><code>      /@@@@++++#               #+++@@\                #-----@@@\n
+$@\H.@/e.+++++++l.l.+++o.&gt;&gt;++++.&lt; .&lt;@/w.@\o.+++r.++@\l.@\d.&gt;+.@/.#
+  \@@@@=&gt;++++&gt;+++++&lt;&lt;@+++++#       #---@@/!=========/!==/</code></pre></figure>
+<figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/hello.snusp
+site/programs/hello.snusp: &#x27;Hello, world!\n&#x27; in 436 steps</pre></figure>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A loop that prints the digits 0 to 9. It prints <code>0123456789</code> in 193 steps. This program is not from the wiki.</p>
+<figure class="prog"><figcaption>count.snusp · <a href="programs/count.snusp" download>download</a></figcaption><pre tabindex="0" aria-label="count.snusp"><code>$++++++++++++++++++++++++++++++++++++++++++++++++&gt;++++++++++&lt;!/.+&gt;-?\
+                                                              \===&lt;=/</code></pre></figure><figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/count.snusp
+&#x27;0123456789&#x27; in 193 steps</pre></figure>
+<p class="prose">The first row puts 48 in the first tape cell, 10 in the second, and moves back. The <code>!</code> skips the <code>/</code> after it, and the pointer carries on right into the loop body: <code>.</code> prints the digit, <code>+</code> raises it, <code>&gt;</code> <code>-</code> counts the second cell down, and <code>?</code> skips the <code>\</code> when that cell reaches zero, which runs the pointer off the end of the code. Otherwise the <code>\</code> turns it down, along the second row (the <code>&lt;</code> there puts the tape pointer back on the digit), and the <code>\</code> at its left end turns it up into the <code>/</code> at the loop start, which sends it right again. The <code>!</code> is what lets the first pass skip that <code>/</code>, so the same cell is a mirror only for the loop.</p>
+</section>
+
+<section class="section" aria-labelledby="not-h">
+<h2 id="not-h">What is not covered</h2>
+<p class="prose">Bloated SNUSP is left out: the threads <code>&amp;</code>, the random <code>%</code> and the two-dimensional tape <code>:</code> <code>;</code> are treated as no-ops. Reading input (<code>,</code>) stops the run with an error, because the programs here take no input. The code space is padded to a rectangle. When <code>#</code> returns from a call, the pointer goes back to the <code>@</code>, steps one cell on, skipping the cell that follows the <code>@</code>, and then moves again as usual. The wiki does not state this detail in words, so it was worked out from its ECHO example, and a small program of the same shape calls a subroutine twice and runs as expected. The Hello World from the wiki runs correctly. The wiki’s other examples read input or need values already on the tape, and none was run.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul class="sources"><li><a href="https://esolangs.org/wiki/SNUSP">Esolang wiki: SNUSP</a></li></ul>
+</section>
+</div>
+<nav class="pager" aria-label="Previous and next"><a href="hexagony.html"><span>Previous</span>Hexagony</a><a href="underload.html"><span>Next</span>Underload</a></nav>
+
+</main>
+<footer class="foot">
+<p>Every program on this site except the two Scratch blocks and the HolyC programs was run by the site’s own build, with the interpreters in <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/eso">_src/eso</a>. The HolyC programs were run in TempleOS, and the build checks them against <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/design/templeos">the record of that run</a>. Facts about each language link to their sources.</p>
+<p>By SolutionsAsService. This site sets no cookies and collects nothing.</p>
+</footer>
+</body>
+</html>

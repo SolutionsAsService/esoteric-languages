@@ -1,0 +1,42 @@
+{
+ "key": "golfscript",
+ "name": "GolfScript",
+ "module": "golfscript",
+ "ext": ".gs",
+ "file": "hello.gs",
+ "by": "Darren Smith",
+ "year": 2007,
+ "line": "A stack language made for very short programs, where one symbol does a whole operation.",
+ "step": "One token executed: a number, string, variable, operator, assignment or block literal, counted again each time a block runs.",
+ "expect": [
+  "Hello, World!\n",
+  4
+ ],
+ "second": {
+  "file": "squares.gs",
+  "out": "1 4 9 16 25 36 49 64 81 100\n",
+  "steps": 41
+ },
+ "sources": [
+  [
+   "Esolang wiki: GolfScript",
+   "https://esolangs.org/wiki/GolfScript"
+  ],
+  [
+   "GolfScript home page",
+   "http://www.golfscript.com/golfscript/"
+  ],
+  [
+   "GolfScript syntax",
+   "http://www.golfscript.com/golfscript/syntax.html"
+  ],
+  [
+   "GolfScript built-ins",
+   "http://www.golfscript.com/golfscript/builtin.html"
+  ],
+  [
+   "golfscript.rb, the reference interpreter",
+   "http://www.golfscript.com/golfscript/golfscript.rb"
+  ]
+ ]
+}

@@ -1,0 +1,57 @@
+{"title": "Hexagony",
+ "description": "Hexagony is a language on a hexagonal grid with six pointers and hexagonal memory. Its Hello World program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Hexagony is credited on the Esolang wiki to Martin Ender, who writes that it is, to his knowledge, the first two-dimensional language whose pointer moves on a hexagonal grid. The source must be a regular hexagon. The interpreter strips all whitespace, pads the rest with no-ops to the next size that fits (1, 7, 19, 37 cells, and so on), and lays it out row by row, so the same program can be written flat or drawn as a hexagon. Six instruction pointers start in the six corners, and one is active at a time. Leaving the hexagon wraps the pointer round to the opposite edge.</p>
+<p>The memory is a second hexagonal grid, and the values sit on its edges. A memory pointer stands on one edge and faces along it. Arithmetic is done on that edge using the two edges ahead of it, its left and right neighbours: <code>*</code>, for instance, stores the product of the two neighbours into the current edge. Moving the memory pointer means stepping to the left or the right neighbour, or turning round.</p>
+<p>Letters set the current edge to their character code, digits build a number in the same way as in <a href="labyrinth.html">Labyrinth</a>, and <code>;</code> and <code>!</code> print the edge as a byte and as a number.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The commands used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Commands"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>letters</td><td>Set the current edge to the letter’s character code</td></tr>
+<tr><td><code>0</code> to <code>9</code>, <code>)</code>, <code>(</code>, <code>~</code></td><td>Append a digit, add one, take one off, negate the current edge</td></tr>
+<tr><td><code>+</code> <code>-</code> <code>*</code> <code>:</code> <code>%</code></td><td>Set the current edge to left op right, using the two neighbours</td></tr>
+<tr><td><code>;</code> <code>!</code></td><td>Print the current edge as a byte, or as a number</td></tr>
+<tr><td><code>/</code> <code>\</code> <code>_</code> <code>|</code></td><td>Mirrors</td></tr>
+<tr><td><code>&lt;</code> <code>&gt;</code></td><td>Mirrors from some directions; from the others they turn left if the edge is 0 or negative, right if it is positive</td></tr>
+<tr><td><code>$</code></td><td>Skip the next cell</td></tr>
+<tr><td><code>[</code> <code>]</code> <code>#</code></td><td>Switch to the previous pointer, the next, or the one numbered by the edge modulo 6</td></tr>
+<tr><td><code>{</code> <code>}</code> <code>=</code> <code>"</code> <code>'</code> <code>^</code> <code>&amp;</code></td><td>Memory moves and copies: step left, step right, turn round, step back and left, step back and right, step left or right by the sign, copy a neighbour by the sign</td></tr>
+<tr><td><code>.</code> <code>@</code></td><td>Do nothing; stop</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}; it prints {{output}} in {{steps}} steps. It is the example the wiki opens with, a hexagon of side 4 with 37 cells. Its first row, <code>H ; e ;</code>, sets the edge to 72 and prints it, then to 101 and prints it. When the pointer runs off the end of the row it wraps to the left corner of the middle row and goes on from there. The program continues across the hexagon, wrapping and reflecting off the <code>/</code> and <code>\</code> and the <code>&lt;</code> branch, until it reaches <code>@</code>.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">Multiplication on the memory edges. It prints {{output2}} in {{steps2}} steps. This program is not from the wiki, and its extra cells are padding.</p>
+{{trace}}
+<p class="prose">The pointer starts at the top left and goes right. <code>{</code> steps to the left neighbour of the current edge, <code>6</code> writes a 6 there, and <code>"</code> steps back to where it started. <code>}</code> <code>7</code> <code>'</code> do the same on the right. Now the two neighbours hold 6 and 7, so <code>*</code> stores 42 in the current edge and <code>!</code> prints it. At the end of the top row the pointer wraps to the middle row. When it leaves the middle row through the right corner with a positive edge, it continues on the bottom row, where <code>@</code> waits. The program does not depend on which neighbour is called left, since the product is the same either way.</p>
+</section>
+
+<section class="section" aria-labelledby="not-h">
+<h2 id="not-h">What is not covered</h2>
+<p class="prose">Input is not read: <code>,</code> gives -1 and <code>?</code> gives 0, as for an empty input, and the debug backtick is stripped and ignored. The page does not say where the memory pointer starts, but every edge starts at 0, so any starting edge behaves the same. Only some features were checked against something known. The Hello World above matches the wiki, and it exercises the layout, the wrapping, the mirrors, the <code>&lt;</code> branch, letters and digits, <code>;</code> and <code>*</code>. The edge wrapping was also checked by hand against the first three wrap diagrams on the wiki. These were not checked against any example: the corner rule (the diagram describes it, and the multiplication program uses it once), the pointer switching commands <code>[</code> <code>]</code> <code>#</code>, <code>$</code>, and the left and right orientation of the memory, so <code>-</code>, <code>:</code>, <code>%</code>, <code>^</code> and <code>&amp;</code> are written from the description alone.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}
