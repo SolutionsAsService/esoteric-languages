@@ -1,0 +1,50 @@
+{"title": "Chicken",
+ "description": "Chicken is a stack language whose programs are made only of the word chicken. Its generated Hello World program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Chicken was made by Torbjörn Söderstedt in 2013. A program is a few lines, each holding the word “chicken” some number of times. The number of chickens on a line is its opcode: one chicken pushes the word itself, two adds, and so on. An empty line is opcode 0, which stops the program.</p>
+<p>Opcodes 10 and above push a number, the opcode minus 10. That is the only way to write a number, so a program that needs 72 has a line of 82 chickens. Programs are not written by hand: they are generated, and the one on this page was made by a small Python function, <code>make_hello()</code> in the interpreter’s source.</p>
+<p>This site runs the instructions that Hello World and the second program need, with the stack and the memory laid out as the wiki describes. It does not model JavaScript’s loose typing, it has no input, and it does not run the wiki’s own Hello World, which picks from a source this interpreter does not have.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The opcodes used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Opcodes"><table>
+<thead><tr><th>Chickens on the line</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>0 (an empty line)</td><td>Stop; the top of the stack is the output</td></tr>
+<tr><td>1</td><td>Push the word “chicken”</td></tr>
+<tr><td>2, 3, 4</td><td>Add (joins text if either side is text), subtract, multiply</td></tr>
+<tr><td>5</td><td>Compare the top two for equality</td></tr>
+<tr><td>6, 7</td><td>Load from an address, store to an address (memory is the code and the stack together)</td></tr>
+<tr><td>8</td><td>Jump: the top is an offset, the value below is the condition</td></tr>
+<tr><td>9</td><td>Turn a number x into the text &amp;#x;</td></tr>
+<tr><td>10 or more</td><td>Push the number n - 10</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}; it was generated, not typed. For each letter, <code>make_hello()</code> finds the cheapest way to push its code (a plain number, a product, or a product plus a remainder), then uses opcode 9 to turn it into a text like <code>&amp;#72;</code> and opcode 2 to join it to the text so far. At the end the top of the stack is turned back into characters. It prints {{output}} in {{steps}} steps. The wiki’s own Hello World could not be checked on this interpreter, so this one is not a copy of it.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">Arithmetic, a comparison and a jump. It prints {{output2}} in {{steps2}} steps.</p>
+{{trace}}
+<p class="prose">The first three lines push 7 and 6 and multiply them, leaving 42. Next 1 and 1 are pushed and compared, which is true, and 3 is pushed as an offset. The jump sees a true condition and moves over the next three lines, which would have pushed “chicken” twice and joined them. Line 9 then turns 42 into the text <code>&amp;#42;</code>, and the exit prints it as the character with code 42, an asterisk. That is ten opcodes, counting the exit; the three skipped ones are not executed.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}

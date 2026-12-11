@@ -1,0 +1,26 @@
+{
+ "key": "deadfish",
+ "name": "Deadfish",
+ "module": "deadfish",
+ "ext": ".df",
+ "file": "hello.df",
+ "by": "Jonathan Todd Skinner",
+ "year": 2006,
+ "line": "A number that can be incremented, decremented, squared and printed, and nothing else.",
+ "step": "One command executed: i, d, s, o or h.",
+ "expect": [
+  "72\n101\n108\n108\n111\n44\n32\n119\n111\n114\n108\n100\n33\n",
+  261
+ ],
+ "second": {
+  "file": "square.df",
+  "out": "2\n4\n16\n0\n1\n",
+  "steps": 11
+ },
+ "sources": [
+  [
+   "Esolang wiki: Deadfish",
+   "https://esolangs.org/wiki/Deadfish"
+  ]
+ ]
+}

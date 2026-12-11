@@ -1,0 +1,26 @@
+{
+ "key": "fractran",
+ "name": "Fractran",
+ "module": "fractran",
+ "ext": ".fractran",
+ "file": "hello.fractran",
+ "by": "John Conway",
+ "year": 1986,
+ "line": "A program is a list of fractions; the one number is multiplied by the first that gives a whole number.",
+ "step": "One fraction applied to the number.",
+ "expect": [
+  "2 3 5 7 11 13 17",
+  8068
+ ],
+ "second": {
+  "file": "multiply.fractran",
+  "out": "244140625 = 5^12",
+  "steps": 46
+ },
+ "sources": [
+  [
+   "Esolang wiki: Fractran",
+   "https://esolangs.org/wiki/Fractran"
+  ]
+ ]
+}

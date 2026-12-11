@@ -1,0 +1,5 @@
+# Multiplication from the wiki: 2^x * 3^y becomes 5^(x*y). Here x = 3 and y = 4.
+# The program halts by itself, and the final number is printed with its prime factors.
+start 2^3*3^4
+show final
+13/21, 385/13, 1/7, 3/11, 7/2, 1/3

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadfish · Esoteric Languages</title>
+<meta name="description" content="Deadfish has four commands and one number. Its Hello World program, run here, takes 261 steps.">
+<link rel="canonical" href="https://esoteric-languages.shadw.app/deadfish">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deadfish · Esoteric Languages">
+<meta property="og:description" content="Deadfish has four commands and one number. Its Hello World program, run here, takes 261 steps.">
+<meta property="og:url" content="https://esoteric-languages.shadw.app/deadfish">
+<meta property="og:image" content="https://esoteric-languages.shadw.app/og.svg">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-deadfish">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#000"/><rect x="2" y="2" width="17" height="17" fill="#FF0000"/><rect x="21" y="2" width="9" height="9" fill="#FFFF00"/><rect x="21" y="13" width="9" height="17" fill="#fff"/><rect x="2" y="21" width="17" height="9" fill="#0000FF"/></svg><span>Esoteric<br>Languages</span></a>
+<nav class="top" aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="more.html">More</a></li><li><a href="about.html">About</a></li></ul></nav>
+</header>
+<nav class="chips" aria-label="Languages"><ul><li><a href="brainfuck.html" style="--f:#FF0000;--i:#000">Brainfuck</a></li><li><a href="ook.html" style="--f:#FFFF00;--i:#000">Ook!</a></li><li><a href="befunge.html" style="--f:#00FF00;--i:#000">Befunge</a></li><li><a href="whitespace.html" style="--f:#FFFFFF;--i:#000">Whitespace</a></li><li><a href="piet.html" style="--f:#000000;--i:#fff">Piet</a></li><li><a href="malbolge.html" style="--f:#C00000;--i:#fff">Malbolge</a></li><li><a href="lolcode.html" style="--f:#FF00FF;--i:#000">LOLCODE</a></li><li><a href="chef.html" style="--f:#00FFFF;--i:#000">Chef</a></li><li><a href="shakespeare.html" style="--f:#C0C000;--i:#000">Shakespeare</a></li><li><a href="unlambda.html" style="--f:#C000C0;--i:#fff">Unlambda</a></li><li><a href="false.html" style="--f:#00C000;--i:#000">FALSE</a></li><li><a href="intercal.html" style="--f:#FFC0C0;--i:#000">INTERCAL</a></li><li><a href="rockstar.html" style="--f:#C0C0FF;--i:#000">Rockstar</a></li><li><a href="holyc.html" style="--f:#00C0C0;--i:#000">HolyC</a></li><li><a href="scratch.html" style="--f:#0000FF;--i:#fff">Scratch</a></li><li><a href="deadfish.html" style="--f:#FF0000;--i:#fff" aria-current=page>Deadfish</a></li><li><a href="cow.html" style="--f:#FFFF00;--i:#000">COW</a></li><li><a href="chicken.html" style="--f:#00FF00;--i:#000">Chicken</a></li><li><a href="fractran.html" style="--f:#00FFFF;--i:#000">Fractran</a></li><li><a href="underload.html" style="--f:#FFFFC0;--i:#000">Underload</a></li><li><a href="thue.html" style="--f:#C0FFFF;--i:#000">Thue</a></li><li><a href="subleq.html" style="--f:#FFC0FF;--i:#000">Subleq</a></li><li><a href="whenever.html" style="--f:#C00000;--i:#fff">Whenever</a></li></ul></nav>
+<main id="main">
+<header class="band" style="--f:#FF0000;--i:#fff"><div class="band-text"><p class="kicker">Esoteric language</p><h1 id="top">Deadfish</h1><p class="band-line">A number that can be incremented, decremented, squared and printed, and nothing else.</p><p class="band-by">By Jonathan Todd Skinner, 2006.</p></div><div class="band-glyph" aria-hidden="true"><p class="g g-txt g-extra">iiisdsiiiiiiiioiiiiiiiiiiiiiiiiiiiiiiiiiiiiioiiiiiiiooiiio
+dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddoddddddddddddo
+dddddddddddddddddddddsddoddddddddoiiioddddddoddddddddo
+dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddo</p></div></header>
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Deadfish is a language with one number and four commands. <code>i</code> adds 1, <code>d</code> takes 1 off, <code>s</code> squares the number and <code>o</code> prints it. The number starts at 0. It was made by Jonathan Todd Skinner, and the Esolang wiki files it under 2006 and under joke languages.</p>
+<p>There is no way to print a letter and no way to read input, so the only text it can produce is numbers. The one oddity is in the C original: after a command, if the number is -1 or 256 it is reset to 0. Squaring 16 therefore gives 0, not 256.</p>
+<p>This site runs all four commands, and also <code>h</code>, the optional halt that some versions add. Anything else in the source is an error here; the original shell just prints a newline and goes on.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The commands used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Commands"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>i</code> <code>d</code></td><td>Add 1 to the number, or take 1 off</td></tr>
+<tr><td><code>s</code></td><td>Square the number</td></tr>
+<tr><td><code>o</code></td><td>Print the number, then a newline</td></tr>
+<tr><td><code>h</code></td><td>Halt (optional; the program also ends at the last command)</td></tr>
+<tr><td>(after i, d or s)</td><td>If the number is now -1 or 256, it becomes 0</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">264 characters. Deadfish cannot print characters, so this is the program from the wiki that prints the character codes of the text “Hello, world!” as numbers, one per line: 72 for H, 101 for e and so on. It prints <code>72<span class="nl">↵</span>101<span class="nl">↵</span>108<span class="nl">↵</span>108<span class="nl">↵</span>111<span class="nl">↵</span>44<span class="nl">↵</span>32<span class="nl">↵</span>119<span class="nl">↵</span>111<span class="nl">↵</span>114<span class="nl">↵</span>108<span class="nl">↵</span>100<span class="nl">↵</span>33<span class="nl">↵</span></code> in 261 steps. The first command <code>iiisdsiiiiiiii</code> builds 72 by squaring, and each later number is reached from the one before by adding or taking away.</p>
+<figure class="prog"><figcaption>hello.df · 264 characters · <a href="programs/hello.df" download>download</a></figcaption><pre tabindex="0" aria-label="Deadfish program"><code>iiisdsiiiiiiiioiiiiiiiiiiiiiiiiiiiiiiiiiiiiioiiiiiiiooiiio
+dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddoddddddddddddo
+dddddddddddddddddddddsddoddddddddoiiioddddddoddddddddo
+dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddo</code></pre></figure>
+<figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/hello.df
+site/programs/hello.df: &#x27;72\n101\n108\n108\n111\n44\n32\n119\n111\n114\n108\n100\n33\n&#x27; in 261 steps</pre></figure>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">Squares, and the wraparound. It prints <code>2<span class="nl">↵</span>4<span class="nl">↵</span>16<span class="nl">↵</span>0<span class="nl">↵</span>1<span class="nl">↵</span></code> in 11 steps.</p>
+<figure class="prog"><figcaption>square.df · <a href="programs/square.df" download>download</a></figcaption><pre tabindex="0" aria-label="square.df"><code>iiosososoio</code></pre></figure><figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/square.df
+&#x27;2\n4\n16\n0\n1\n&#x27; in 11 steps</pre></figure>
+<p class="prose">The program prints 2, squares it and prints 4, squares again for 16, then squares once more. 16 squared is 256, which is one of the two values that reset to 0, so the next number printed is 0. The final <code>i</code> makes it 1. Every command is one step, so the 11 steps are the 11 letters of the program.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul class="sources"><li><a href="https://esolangs.org/wiki/Deadfish">Esolang wiki: Deadfish</a></li></ul>
+</section>
+</div>
+<nav class="pager" aria-label="Previous and next"><a href="scratch.html"><span>Previous</span>Scratch</a><a href="cow.html"><span>Next</span>COW</a></nav>
+
+</main>
+<footer class="foot">
+<p>Every program on this site except the two Scratch blocks and the HolyC programs was run by the site’s own build, with the interpreters in <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/eso">_src/eso</a>. The HolyC programs were run in TempleOS, and the build checks them against <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/design/templeos">the record of that run</a>. Facts about each language link to their sources.</p>
+<p>By SolutionsAsService. This site sets no cookies and collects nothing.</p>
+</footer>
+</body>
+</html>

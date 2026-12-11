@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractran · Esoteric Languages</title>
+<meta name="description" content="Fractran is a language of fractions and one integer. Conway&#x27;s prime program, run here, takes 8,068 steps.">
+<link rel="canonical" href="https://esoteric-languages.shadw.app/fractran">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fractran · Esoteric Languages">
+<meta property="og:description" content="Fractran is a language of fractions and one integer. Conway&#x27;s prime program, run here, takes 8,068 steps.">
+<meta property="og:url" content="https://esoteric-languages.shadw.app/fractran">
+<meta property="og:image" content="https://esoteric-languages.shadw.app/og.svg">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-fractran">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#000"/><rect x="2" y="2" width="17" height="17" fill="#FF0000"/><rect x="21" y="2" width="9" height="9" fill="#FFFF00"/><rect x="21" y="13" width="9" height="17" fill="#fff"/><rect x="2" y="21" width="17" height="9" fill="#0000FF"/></svg><span>Esoteric<br>Languages</span></a>
+<nav class="top" aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="more.html">More</a></li><li><a href="about.html">About</a></li></ul></nav>
+</header>
+<nav class="chips" aria-label="Languages"><ul><li><a href="brainfuck.html" style="--f:#FF0000;--i:#000">Brainfuck</a></li><li><a href="ook.html" style="--f:#FFFF00;--i:#000">Ook!</a></li><li><a href="befunge.html" style="--f:#00FF00;--i:#000">Befunge</a></li><li><a href="whitespace.html" style="--f:#FFFFFF;--i:#000">Whitespace</a></li><li><a href="piet.html" style="--f:#000000;--i:#fff">Piet</a></li><li><a href="malbolge.html" style="--f:#C00000;--i:#fff">Malbolge</a></li><li><a href="lolcode.html" style="--f:#FF00FF;--i:#000">LOLCODE</a></li><li><a href="chef.html" style="--f:#00FFFF;--i:#000">Chef</a></li><li><a href="shakespeare.html" style="--f:#C0C000;--i:#000">Shakespeare</a></li><li><a href="unlambda.html" style="--f:#C000C0;--i:#fff">Unlambda</a></li><li><a href="false.html" style="--f:#00C000;--i:#000">FALSE</a></li><li><a href="intercal.html" style="--f:#FFC0C0;--i:#000">INTERCAL</a></li><li><a href="rockstar.html" style="--f:#C0C0FF;--i:#000">Rockstar</a></li><li><a href="holyc.html" style="--f:#00C0C0;--i:#000">HolyC</a></li><li><a href="scratch.html" style="--f:#0000FF;--i:#fff">Scratch</a></li><li><a href="deadfish.html" style="--f:#FF0000;--i:#fff">Deadfish</a></li><li><a href="cow.html" style="--f:#FFFF00;--i:#000">COW</a></li><li><a href="chicken.html" style="--f:#00FF00;--i:#000">Chicken</a></li><li><a href="fractran.html" style="--f:#00FFFF;--i:#000" aria-current=page>Fractran</a></li><li><a href="underload.html" style="--f:#FFFFC0;--i:#000">Underload</a></li><li><a href="thue.html" style="--f:#C0FFFF;--i:#000">Thue</a></li><li><a href="subleq.html" style="--f:#FFC0FF;--i:#000">Subleq</a></li><li><a href="whenever.html" style="--f:#C00000;--i:#fff">Whenever</a></li></ul></nav>
+<main id="main">
+<header class="band" style="--f:#00FFFF;--i:#000"><div class="band-text"><p class="kicker">Esoteric language</p><h1 id="top">Fractran</h1><p class="band-line">A program is a list of fractions; the one number is multiplied by the first that gives a whole number.</p><p class="band-by">By John Conway, 1986.</p></div><div class="band-glyph" aria-hidden="true"><p class="g g-txt g-extra"># Conway&#x27;s PRIMEGAME. Fractran has no input or output, so this file adds a frame:
+# start at 2, stop after exactly 8068 steps, and print the exponent of 2 each time
+# the number is a power of 2. The exponents are the primes found so far.
+start 2
+steps 8068
+show powers of 2
+17/91, 78/85, 19/51, 23/38, 29/33, 77/29, 95/23, 77/19, 1/17, 11/13, 13/11, 15/14, 15/2, 55/1</p></div></header>
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Fractran was introduced by John Conway in 1986. A program is a list of positive fractions, and the state is one positive integer. To take a step, find the first fraction in the list that gives a whole number when multiplied by the integer, replace the integer with the product, and start over from the top. When no fraction works, the program stops.</p>
+<p>Numbers are read as prime factorizations: in 2<sup>3</sup> × 3<sup>4</sup>, the exponents 3 and 4 act as two counters. A fraction such as 3/2 takes one from the exponent of 2 and adds one to the exponent of 3, so a list of fractions is a list of counter rules. The wiki says the language is Turing-complete.</p>
+<p>Fractran has no input and no output: there is a start number and a final number. To show anything, this site wraps each program in a few lines of its own: <code>start</code> for the starting number, <code>steps</code> to stop after a set number of steps, and <code>show</code> for what to print. These lines are not part of Fractran.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The frame used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Frame"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>17/91, 78/85, …</code></td><td>The program: fractions, in order, separated by commas or spaces</td></tr>
+<tr><td><code>start 2^3*3^4</code></td><td>The starting integer, as a product of numbers or powers</td></tr>
+<tr><td><code>steps 8068</code></td><td>Stop after exactly this many steps if the program has not halted</td></tr>
+<tr><td><code>show final</code></td><td>Print the final integer and its factors over the primes in the program</td></tr>
+<tr><td><code>show powers of 2</code></td><td>After each step, if the integer is a power of 2, print its exponent</td></tr>
+<tr><td><code>#</code></td><td>A comment line</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">367 characters. Fractran cannot print text, so this page does not print Hello World. This file holds Conway’s prime program, the one the wiki gives, run from 2. The integer passes through the powers of 2 whose exponents are prime, so the file prints those exponents: <code>2 3 5 7 11 13 17</code>. It stops after exactly 8,068 steps, which is the step where 17 turns up; the starting 2 is not printed. The wiki’s J interpreter lists the same primes, with an extra 1 for the starting value.</p>
+<figure class="prog"><figcaption>hello.fractran · 367 characters · <a href="programs/hello.fractran" download>download</a></figcaption><pre tabindex="0" aria-label="Fractran program"><code># Conway&#x27;s PRIMEGAME. Fractran has no input or output, so this file adds a frame:
+# start at 2, stop after exactly 8068 steps, and print the exponent of 2 each time
+# the number is a power of 2. The exponents are the primes found so far.
+start 2
+steps 8068
+show powers of 2
+17/91, 78/85, 19/51, 23/38, 29/33, 77/29, 95/23, 77/19, 1/17, 11/13, 13/11, 15/14, 15/2, 55/1</code></pre></figure>
+<figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/hello.fractran
+site/programs/hello.fractran: &#x27;2 3 5 7 11 13 17&#x27; in 8068 steps</pre></figure>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">Multiplication, by a list of six fractions from the wiki, which halts by itself. It prints <code>244140625 = 5^12</code> in 46 steps.</p>
+<figure class="prog"><figcaption>multiply.fractran · <a href="programs/multiply.fractran" download>download</a></figcaption><pre tabindex="0" aria-label="multiply.fractran"><code># Multiplication from the wiki: 2^x * 3^y becomes 5^(x*y). Here x = 3 and y = 4.
+# The program halts by itself, and the final number is printed with its prime factors.
+start 2^3*3^4
+show final
+13/21, 385/13, 1/7, 3/11, 7/2, 1/3</code></pre></figure><figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/multiply.fractran
+&#x27;244140625 = 5^12&#x27; in 46 steps</pre></figure>
+<p class="prose">The start is 2<sup>3</sup> × 3<sup>4</sup>, so the counters are 3 and 4, and the answer is the exponent of 5, which is 3 × 4 = 12: 5<sup>12</sup> is 244140625. The fractions move one unit at a time, and the run takes 46 steps. When no fraction applies, the program has halted and the number is printed with its factors. The interpreter only reads the integer; it does not know that the exponents are counters.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul class="sources"><li><a href="https://esolangs.org/wiki/Fractran">Esolang wiki: Fractran</a></li></ul>
+</section>
+</div>
+<nav class="pager" aria-label="Previous and next"><a href="chicken.html"><span>Previous</span>Chicken</a><a href="underload.html"><span>Next</span>Underload</a></nav>
+
+</main>
+<footer class="foot">
+<p>Every program on this site except the two Scratch blocks and the HolyC programs was run by the site’s own build, with the interpreters in <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/eso">_src/eso</a>. The HolyC programs were run in TempleOS, and the build checks them against <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/design/templeos">the record of that run</a>. Facts about each language link to their sources.</p>
+<p>By SolutionsAsService. This site sets no cookies and collects nothing.</p>
+</footer>
+</body>
+</html>

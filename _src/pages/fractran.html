@@ -1,0 +1,48 @@
+{"title": "Fractran",
+ "description": "Fractran is a language of fractions and one integer. Conway's prime program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Fractran was introduced by John Conway in 1986. A program is a list of positive fractions, and the state is one positive integer. To take a step, find the first fraction in the list that gives a whole number when multiplied by the integer, replace the integer with the product, and start over from the top. When no fraction works, the program stops.</p>
+<p>Numbers are read as prime factorizations: in 2<sup>3</sup> × 3<sup>4</sup>, the exponents 3 and 4 act as two counters. A fraction such as 3/2 takes one from the exponent of 2 and adds one to the exponent of 3, so a list of fractions is a list of counter rules. The wiki says the language is Turing-complete.</p>
+<p>Fractran has no input and no output: there is a start number and a final number. To show anything, this site wraps each program in a few lines of its own: <code>start</code> for the starting number, <code>steps</code> to stop after a set number of steps, and <code>show</code> for what to print. These lines are not part of Fractran.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The frame used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Frame"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>17/91, 78/85, …</code></td><td>The program: fractions, in order, separated by commas or spaces</td></tr>
+<tr><td><code>start 2^3*3^4</code></td><td>The starting integer, as a product of numbers or powers</td></tr>
+<tr><td><code>steps 8068</code></td><td>Stop after exactly this many steps if the program has not halted</td></tr>
+<tr><td><code>show final</code></td><td>Print the final integer and its factors over the primes in the program</td></tr>
+<tr><td><code>show powers of 2</code></td><td>After each step, if the integer is a power of 2, print its exponent</td></tr>
+<tr><td><code>#</code></td><td>A comment line</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}. Fractran cannot print text, so this page does not print Hello World. This file holds Conway’s prime program, the one the wiki gives, run from 2. The integer passes through the powers of 2 whose exponents are prime, so the file prints those exponents: {{output}}. It stops after exactly {{steps}} steps, which is the step where 17 turns up; the starting 2 is not printed. The wiki’s J interpreter lists the same primes, with an extra 1 for the starting value.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">Multiplication, by a list of six fractions from the wiki, which halts by itself. It prints {{output2}} in {{steps2}} steps.</p>
+{{trace}}
+<p class="prose">The start is 2<sup>3</sup> × 3<sup>4</sup>, so the counters are 3 and 4, and the answer is the exponent of 5, which is 3 × 4 = 12: 5<sup>12</sup> is 244140625. The fractions move one unit at a time, and the run takes 46 steps. When no fraction applies, the program has halted and the number is printed with its factors. The interpreter only reads the integer; it does not know that the exponents are counters.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COW · Esoteric Languages</title>
+<meta name="description" content="COW is a Brainfuck variant whose twelve commands are all moos. Its Hello World program, run here, takes 841 steps.">
+<link rel="canonical" href="https://esoteric-languages.shadw.app/cow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="COW · Esoteric Languages">
+<meta property="og:description" content="COW is a Brainfuck variant whose twelve commands are all moos. Its Hello World program, run here, takes 841 steps.">
+<meta property="og:url" content="https://esoteric-languages.shadw.app/cow">
+<meta property="og:image" content="https://esoteric-languages.shadw.app/og.svg">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-cow">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#000"/><rect x="2" y="2" width="17" height="17" fill="#FF0000"/><rect x="21" y="2" width="9" height="9" fill="#FFFF00"/><rect x="21" y="13" width="9" height="17" fill="#fff"/><rect x="2" y="21" width="17" height="9" fill="#0000FF"/></svg><span>Esoteric<br>Languages</span></a>
+<nav class="top" aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="more.html">More</a></li><li><a href="about.html">About</a></li></ul></nav>
+</header>
+<nav class="chips" aria-label="Languages"><ul><li><a href="brainfuck.html" style="--f:#FF0000;--i:#000">Brainfuck</a></li><li><a href="ook.html" style="--f:#FFFF00;--i:#000">Ook!</a></li><li><a href="befunge.html" style="--f:#00FF00;--i:#000">Befunge</a></li><li><a href="whitespace.html" style="--f:#FFFFFF;--i:#000">Whitespace</a></li><li><a href="piet.html" style="--f:#000000;--i:#fff">Piet</a></li><li><a href="malbolge.html" style="--f:#C00000;--i:#fff">Malbolge</a></li><li><a href="lolcode.html" style="--f:#FF00FF;--i:#000">LOLCODE</a></li><li><a href="chef.html" style="--f:#00FFFF;--i:#000">Chef</a></li><li><a href="shakespeare.html" style="--f:#C0C000;--i:#000">Shakespeare</a></li><li><a href="unlambda.html" style="--f:#C000C0;--i:#fff">Unlambda</a></li><li><a href="false.html" style="--f:#00C000;--i:#000">FALSE</a></li><li><a href="intercal.html" style="--f:#FFC0C0;--i:#000">INTERCAL</a></li><li><a href="rockstar.html" style="--f:#C0C0FF;--i:#000">Rockstar</a></li><li><a href="holyc.html" style="--f:#00C0C0;--i:#000">HolyC</a></li><li><a href="scratch.html" style="--f:#0000FF;--i:#fff">Scratch</a></li><li><a href="deadfish.html" style="--f:#FF0000;--i:#fff">Deadfish</a></li><li><a href="cow.html" style="--f:#FFFF00;--i:#000" aria-current=page>COW</a></li><li><a href="chicken.html" style="--f:#00FF00;--i:#000">Chicken</a></li><li><a href="fractran.html" style="--f:#00FFFF;--i:#000">Fractran</a></li><li><a href="underload.html" style="--f:#FFFFC0;--i:#000">Underload</a></li><li><a href="thue.html" style="--f:#C0FFFF;--i:#000">Thue</a></li><li><a href="subleq.html" style="--f:#FFC0FF;--i:#000">Subleq</a></li><li><a href="whenever.html" style="--f:#C00000;--i:#fff">Whenever</a></li></ul></nav>
+<main id="main">
+<header class="band" style="--f:#FFFF00;--i:#000"><div class="band-text"><p class="kicker">Esoteric language</p><h1 id="top">COW</h1><p class="band-line">A Brainfuck variant with twelve commands, all spelled as moos.</p><p class="band-by">By Sean Heber, 2003.</p></div><div class="band-glyph" aria-hidden="true"><p class="g g-txt g-extra">MoO MoO MoO MoO MoO MoO MoO MoO MOO moO MoO MoO MoO MoO MoO moO MoO MoO MoO MoO
+moO MoO MoO MoO MoO moO MoO MoO MoO MoO MoO MoO MoO MoO MoO moO MoO MoO MoO MoO
+mOo mOo mOo mOo mOo MOo moo moO moO moO moO Moo moO MOO mOo MoO moO MOo moo mOo
+MOo MOo MOo Moo MoO MoO MoO MoO MoO MoO MoO Moo Moo MoO MoO MoO Moo MMM mOo mOo
+mOo MoO MoO MoO MoO Moo moO Moo MOO moO moO MOo mOo mOo MOo moo moO moO MoO MoO
+MoO MoO MoO MoO MoO MoO Moo MMM MMM Moo MoO MoO MoO Moo MMM MOo MOo MOo Moo MOo
+MOo MOo MOo MOo MOo MOo MOo Moo mOo MoO Moo</p></div></header>
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>COW was made by Sean Heber in 2003 as a joke on <a href="brainfuck.html">Brainfuck</a>. It has twelve commands, eight of them the word “moo” with different capital letters. Everything else in the source is a comment.</p>
+<p>It keeps Brainfuck’s row of memory blocks, a position that moves left and right, increment, decrement, print and loop. It adds a single register that can copy a block and paste it back, a command that sets a block to 0, and mOO, which runs the block’s value as if it were a command.</p>
+<p>This site runs all twelve commands. It does not read input: Moo on a 0 block and oom, the two commands that read, stop the program with an error here.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The commands used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Commands"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>moO</code> <code>mOo</code></td><td>Move to the next block, or the previous one</td></tr>
+<tr><td><code>MoO</code> <code>MOo</code></td><td>Add 1 to the block, or take 1 off</td></tr>
+<tr><td><code>Moo</code></td><td>Print the block as a character</td></tr>
+<tr><td><code>OOM</code></td><td>Print the block as a number</td></tr>
+<tr><td><code>OOO</code></td><td>Set the block to 0</td></tr>
+<tr><td><code>MMM</code></td><td>Copy the block into the register, or, if it holds a value, paste it into the block and empty it</td></tr>
+<tr><td><code>MOO</code> <code>moo</code></td><td>Loop: MOO with a 0 block skips the next command and jumps past the matching moo, and moo jumps back to its MOO</td></tr>
+<tr><td><code>mOO</code></td><td>Run the block’s value as a command number (2 is moO; 3 and anything out of range end the program)</td></tr>
+<tr><td><code>oom</code></td><td>Read a number (an error here)</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">523 characters; this is the shorter of the wiki’s two Hello World programs, the one with loops and the register. It prints <code>Hello, World!</code> in 841 steps. The first loop runs 8 times and leaves 40, 32, 32, 72 and 32 in five blocks, which is a head start on the codes of the letters; the rest adjusts a block to each letter’s code and prints it, using the register to carry a value from one block to another. The wiki’s first, loop-free program was run too, and it prints a no-break space (code 160) where the space belongs, so it is not used.</p>
+<figure class="prog"><figcaption>hello.cow · 523 characters · <a href="programs/hello.cow" download>download</a></figcaption><pre tabindex="0" aria-label="COW program"><code>MoO MoO MoO MoO MoO MoO MoO MoO MOO moO MoO MoO MoO MoO MoO moO MoO MoO MoO MoO
+moO MoO MoO MoO MoO moO MoO MoO MoO MoO MoO MoO MoO MoO MoO moO MoO MoO MoO MoO
+mOo mOo mOo mOo mOo MOo moo moO moO moO moO Moo moO MOO mOo MoO moO MOo moo mOo
+MOo MOo MOo Moo MoO MoO MoO MoO MoO MoO MoO Moo Moo MoO MoO MoO Moo MMM mOo mOo
+mOo MoO MoO MoO MoO Moo moO Moo MOO moO moO MOo mOo mOo MOo moo moO moO MoO MoO
+MoO MoO MoO MoO MoO MoO Moo MMM MMM Moo MoO MoO MoO Moo MMM MOo MOo MOo Moo MOo
+MOo MOo MOo MOo MOo MOo MOo Moo mOo MoO Moo</code></pre></figure>
+<figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/hello.cow
+site/programs/hello.cow: &#x27;Hello, World!&#x27; in 841 steps</pre></figure>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A countdown from 5. It prints <code>5<span class="nl">↵</span>4<span class="nl">↵</span>3<span class="nl">↵</span>2<span class="nl">↵</span>1<span class="nl">↵</span></code> in 53 steps.</p>
+<figure class="prog"><figcaption>count.cow · <a href="programs/count.cow" download>download</a></figcaption><pre tabindex="0" aria-label="count.cow"><code>moO MoO MoO MoO MoO MoO MoO MoO MoO MoO MoO mOo
+MoO MoO MoO MoO MoO 
+MOO OOM moO Moo mOo MOo moo</code></pre></figure><figure class="term"><figcaption>run by this site’s build</figcaption><pre tabindex="0" aria-label="Output">$ python _src/eso/run.py site/programs/count.cow
+&#x27;5\n4\n3\n2\n1\n&#x27; in 53 steps</pre></figure>
+<p class="prose">The first line puts 10 in the second block, a newline for later, and the second line puts 5 in the first. The loop body <code>OOM moO Moo mOo MOo</code> prints the count, steps right to print the newline, steps back and takes 1 off. Each pass is seven steps: the MOO, the five commands of the body and the closing moo. When the count reaches 0, MOO skips the loop. Five passes of seven steps, the last test of MOO, and the 17 steps of setup make the 53.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul class="sources"><li><a href="https://esolangs.org/wiki/COW">Esolang wiki: COW</a></li></ul>
+</section>
+</div>
+<nav class="pager" aria-label="Previous and next"><a href="deadfish.html"><span>Previous</span>Deadfish</a><a href="chicken.html"><span>Next</span>Chicken</a></nav>
+
+</main>
+<footer class="foot">
+<p>Every program on this site except the two Scratch blocks and the HolyC programs was run by the site’s own build, with the interpreters in <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/eso">_src/eso</a>. The HolyC programs were run in TempleOS, and the build checks them against <a href="https://github.com/SolutionsAsService/esoteric-languages/tree/main/_src/design/templeos">the record of that run</a>. Facts about each language link to their sources.</p>
+<p>By SolutionsAsService. This site sets no cookies and collects nothing.</p>
+</footer>
+</body>
+</html>

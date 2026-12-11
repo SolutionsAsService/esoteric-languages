@@ -1,0 +1,47 @@
+{"title": "Deadfish",
+ "description": "Deadfish has four commands and one number. Its Hello World program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>Deadfish is a language with one number and four commands. <code>i</code> adds 1, <code>d</code> takes 1 off, <code>s</code> squares the number and <code>o</code> prints it. The number starts at 0. It was made by Jonathan Todd Skinner, and the Esolang wiki files it under 2006 and under joke languages.</p>
+<p>There is no way to print a letter and no way to read input, so the only text it can produce is numbers. The one oddity is in the C original: after a command, if the number is -1 or 256 it is reset to 0. Squaring 16 therefore gives 0, not 256.</p>
+<p>This site runs all four commands, and also <code>h</code>, the optional halt that some versions add. Anything else in the source is an error here; the original shell just prints a newline and goes on.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The commands used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Commands"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>i</code> <code>d</code></td><td>Add 1 to the number, or take 1 off</td></tr>
+<tr><td><code>s</code></td><td>Square the number</td></tr>
+<tr><td><code>o</code></td><td>Print the number, then a newline</td></tr>
+<tr><td><code>h</code></td><td>Halt (optional; the program also ends at the last command)</td></tr>
+<tr><td>(after i, d or s)</td><td>If the number is now -1 or 256, it becomes 0</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}. Deadfish cannot print characters, so this is the program from the wiki that prints the character codes of the text “Hello, world!” as numbers, one per line: 72 for H, 101 for e and so on. It prints {{output}} in {{steps}} steps. The first command <code>iiisdsiiiiiiii</code> builds 72 by squaring, and each later number is reached from the one before by adding or taking away.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">Squares, and the wraparound. It prints {{output2}} in {{steps2}} steps.</p>
+{{trace}}
+<p class="prose">The program prints 2, squares it and prints 4, squares again for 16, then squares once more. 16 squared is 256, which is one of the two values that reset to 0, so the next number printed is 0. The final <code>i</code> makes it 1. Every command is one step, so the 11 steps are the 11 letters of the program.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}

@@ -1,0 +1,26 @@
+{
+ "key": "cow",
+ "name": "COW",
+ "module": "cow",
+ "ext": ".cow",
+ "file": "hello.cow",
+ "by": "Sean Heber",
+ "year": 2003,
+ "line": "A Brainfuck variant with twelve commands, all spelled as moos.",
+ "step": "One instruction executed; commands that are skipped over are not counted.",
+ "expect": [
+  "Hello, World!",
+  841
+ ],
+ "second": {
+  "file": "count.cow",
+  "out": "5\n4\n3\n2\n1\n",
+  "steps": 53
+ },
+ "sources": [
+  [
+   "Esolang wiki: COW",
+   "https://esolangs.org/wiki/COW"
+  ]
+ ]
+}

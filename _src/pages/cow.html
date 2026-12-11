@@ -1,0 +1,51 @@
+{"title": "COW",
+ "description": "COW is a Brainfuck variant whose twelve commands are all moos. Its Hello World program, run here, takes {{steps}} steps."}
+---
+{{band}}
+<div class="wrap">
+<section class="section" aria-labelledby="what-h">
+<h2 id="what-h">What it is</h2>
+<div class="prose">
+<p>COW was made by Sean Heber in 2003 as a joke on <a href="brainfuck.html">Brainfuck</a>. It has twelve commands, eight of them the word “moo” with different capital letters. Everything else in the source is a comment.</p>
+<p>It keeps Brainfuck’s row of memory blocks, a position that moves left and right, increment, decrement, print and loop. It adds a single register that can copy a block and paste it back, a command that sets a block to 0, and mOO, which runs the block’s value as if it were a command.</p>
+<p>This site runs all twelve commands. It does not read input: Moo on a 0 block and oom, the two commands that read, stop the program with an error here.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ins-h">
+<h2 id="ins-h">The commands used here</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Commands"><table>
+<thead><tr><th>Written</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>moO</code> <code>mOo</code></td><td>Move to the next block, or the previous one</td></tr>
+<tr><td><code>MoO</code> <code>MOo</code></td><td>Add 1 to the block, or take 1 off</td></tr>
+<tr><td><code>Moo</code></td><td>Print the block as a character</td></tr>
+<tr><td><code>OOM</code></td><td>Print the block as a number</td></tr>
+<tr><td><code>OOO</code></td><td>Set the block to 0</td></tr>
+<tr><td><code>MMM</code></td><td>Copy the block into the register, or, if it holds a value, paste it into the block and empty it</td></tr>
+<tr><td><code>MOO</code> <code>moo</code></td><td>Loop: MOO with a 0 block skips the next command and jumps past the matching moo, and moo jumps back to its MOO</td></tr>
+<tr><td><code>mOO</code></td><td>Run the block’s value as a command number (2 is moO; 3 and anything out of range end the program)</td></tr>
+<tr><td><code>oom</code></td><td>Read a number (an error here)</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" aria-labelledby="hello-h">
+<h2 id="hello-h">Hello, World!</h2>
+<p class="prose">{{size}}; this is the shorter of the wiki’s two Hello World programs, the one with loops and the register. It prints {{output}} in {{steps}} steps. The first loop runs 8 times and leaves 40, 32, 32, 72 and 32 in five blocks, which is a head start on the codes of the letters; the rest adjusts a block to each letter’s code and prints it, using the register to carry a value from one block to another. The wiki’s first, loop-free program was run too, and it prints a no-break space (code 160) where the space belongs, so it is not used.</p>
+{{program}}
+{{run}}
+</section>
+
+<section class="section" aria-labelledby="how-h">
+<h2 id="how-h">How it runs</h2>
+<p class="prose">A countdown from 5. It prints {{output2}} in {{steps2}} steps.</p>
+{{trace}}
+<p class="prose">The first line puts 10 in the second block, a newline for later, and the second line puts 5 in the first. The loop body <code>OOM moO Moo mOo MOo</code> prints the count, steps right to print the newline, steps back and takes 1 off. Each pass is seven steps: the MOO, the five commands of the body and the closing moo. When the count reaches 0, MOO skips the loop. Five passes of seven steps, the last test of MOO, and the 17 steps of setup make the 53.</p>
+</section>
+
+<section class="section" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+{{sources}}
+</section>
+</div>
+{{pager}}
